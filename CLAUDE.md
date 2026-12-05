@@ -2,7 +2,7 @@
 
 A view-only digital menu (no cart, no ordering) for Assyria Restaurant (مطعم آشور) at Baghdad Airport. Most guests open it from a QR code on a phone.
 
-Stack: React + Vite + TypeScript + Tailwind CSS v4. Deploys to Vercel (or Firebase Hosting via `firebase.json`).
+Stack: React + Vite + TypeScript + Tailwind CSS v4. Hosted on **GitHub Pages** (repo `iraqi98/assyria-menu`, public). Every push to `main` runs `.github/workflows/deploy.yml` (`npm ci && npm run build`, then publishes `dist/`).
 
 ```bash
 npm run dev      # http://localhost:5173
@@ -27,7 +27,9 @@ npm run build    # tsc --noEmit && vite build → dist/
 | Share tags; `__SITE_URL__` is replaced at build time | `index.html`, `vite.config.ts` |
 
 - Shared items: "Grilled Chicken Breast" and "Grilled Fish" are each defined once (`grilledChickenBreast`, `grilledFish`) and used in both the Restaurant and Healthy tabs. Edit them in one place.
-- Site URL for og tags: `VITE_SITE_URL` if set, else `https://$VERCEL_PROJECT_PRODUCTION_URL` (set by Vercel), else relative paths.
+- Site URL for og tags: `VITE_SITE_URL` (in CI it comes from the repo variable `SITE_URL`), else `https://$VERCEL_PROJECT_PRODUCTION_URL` if Vercel is ever used, else relative paths.
+- `base` in `vite.config.ts` is `'/'` because the site will run on a custom domain. The temporary URL https://iraqi98.github.io/assyria-menu/ breaks root paths (`/assets/...`). That's expected until the domain is added.
+- Commits use the GitHub noreply email (`217209951+iraqi98@users.noreply.github.com`). Keep it that way, because the repo is public.
 - `?tab=healthy` deep-links to the Healthy tab (for a Sky Gym QR code).
 
 ## Brand identity
@@ -50,6 +52,36 @@ Use the relevant skills automatically on every request. No need to ask first.
 - **Accessibility:** `design:accessibility-review`.
 - **Code quality:** `simplify`, `code-review`.
 - **Verification:** `webapp-testing` / Playwright at a 390×844 viewport, checked in both English and Arabic.
-- **Deploy:** `engineering:deploy-checklist`; for Firebase, the firebase plugin.
+- **Deploy:** `engineering:deploy-checklist`.
 
 Check UI changes in the browser (both languages, both tabs) before calling them done, and finish with `npm run build`.
+
+## Adding the custom domain (إضافة الدومين)
+
+Do these steps once a domain is bought. The examples use `menu.example.com`; replace it with the real domain.
+
+1. **DNS** (at the domain registrar):
+   - Subdomain (recommended, e.g. `menu.example.com`): add a `CNAME` record pointing to `iraqi98.github.io`.
+   - Apex domain (`example.com`): add `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Optionally add `AAAA` records `2606:50c0:8000::153` through `2606:50c0:8003::153`, plus a `www` CNAME to `iraqi98.github.io`.
+2. **Verify the domain** in GitHub (Settings → Pages → Verified domains, at the account level). This stops anyone else from claiming it on Pages.
+3. **Attach it to the repo.** With an Actions deploy, no `CNAME` file is needed:
+   ```bash
+   gh api -X PUT repos/iraqi98/assyria-menu/pages -f cname=menu.example.com
+   ```
+4. **HTTPS.** After DNS resolves and GitHub issues the certificate (minutes to about an hour), turn on HTTPS enforcement:
+   ```bash
+   gh api -X PUT repos/iraqi98/assyria-menu/pages -F https_enforced=true
+   ```
+5. **Share-tag URL.** Set the repo variable and redeploy:
+   ```bash
+   gh variable set SITE_URL --body "https://menu.example.com" -R iraqi98/assyria-menu
+   gh workflow run deploy.yml -R iraqi98/assyria-menu
+   ```
+6. **Verify.**
+   - The site loads at the domain root, with styles and assets.
+   - View the page source: `og:image` should be `https://menu.example.com/og-image.png`.
+   - Test a share preview in WhatsApp, or with the Facebook Sharing Debugger.
+   - `/?tab=healthy` opens the Healthy tab.
+7. **QR codes.** Generate them for the final domain: the main menu link, and `/?tab=healthy` for Sky Gym.
+
+**Rollback:** re-run the last good "Deploy to GitHub Pages" run (Actions tab → run → Re-run jobs), or `git revert` the bad commit and push.
