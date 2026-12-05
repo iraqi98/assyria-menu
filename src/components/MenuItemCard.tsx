@@ -1,0 +1,69 @@
+import { CalendarDays, Flame } from 'lucide-react';
+import type { IconKey, Lang, MenuItem } from '../data/menu';
+import { formatPrice, ui } from '../i18n';
+import { categoryIcons } from './icons';
+
+interface Props {
+  item: MenuItem;
+  icon: IconKey;
+  lang: Lang;
+  tag?: string;
+}
+
+export function MenuItemCard({ item, icon, lang, tag }: Props) {
+  const Icon = categoryIcons[icon];
+  return (
+    <article className="flex gap-3.5 rounded-2xl bg-white p-3 border border-black/[0.06]">
+      <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-brand-50 grid place-items-center">
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.name[lang]}
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover"
+          />
+        ) : (
+          <Icon className="size-7 text-brand/55" strokeWidth={1.6} aria-hidden />
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1 flex flex-col">
+        {tag && <span className="mb-0.5 text-xs font-medium text-brand">{tag}</span>}
+        <h3 className="text-[0.95rem] font-semibold leading-snug text-ink">{item.name[lang]}</h3>
+
+        {item.description && (
+          <p className="mt-0.5 text-sm text-muted">{item.description[lang]}</p>
+        )}
+
+        {item.options && (
+          <p className="mt-1 text-[0.8rem] text-muted leading-snug">
+            <span className="font-medium text-ink/80">{ui.sideChoice[lang]}: </span>
+            {item.options.map((o) => o[lang]).join(` ${ui.or[lang]} `)}
+          </p>
+        )}
+
+        <div className="mt-auto pt-2 flex flex-wrap items-center gap-1.5">
+          {item.schedule && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
+              <CalendarDays className="size-3.5" aria-hidden />
+              {item.schedule[lang]}
+            </span>
+          )}
+          {item.kcal && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+              <Flame className="size-3.5" aria-hidden />
+              <span dir="ltr">{item.kcal} kcal</span>
+              {item.kcalNote && <span className="font-normal">({item.kcalNote[lang]})</span>}
+            </span>
+          )}
+          <span className="ms-auto whitespace-nowrap text-[0.95rem] font-bold tabular-nums text-brand">
+            {formatPrice(item.price, lang)}
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}

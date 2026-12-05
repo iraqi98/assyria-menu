@@ -1,0 +1,195 @@
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { CategoryNav } from './components/CategoryNav';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { HealthyHighlights } from './components/HealthyHighlights';
+import { MainTabs, tabButtonId, tabPanelId } from './components/MainTabs';
+import { MenuItemCard } from './components/MenuItemCard';
+import { SearchBar } from './components/SearchBar';
+import { categoryIcons } from './components/icons';
+import { menu, type IconKey, type MenuItem, type MenuTab } from './data/menu';
+import { normalize, ui, useLang } from './i18n';
+
+const NAV_OFFSET = 64; // sticky category bar height
+
+/** ?tab=healthy deep-links straight to the Healthy tab (handy for a Sky Gym QR code). */
+function initialTab(): MenuTab['id'] {
+  const t = new URLSearchParams(window.location.search).get('tab');
+  return t === 'healthy' ? 'healthy' : 'restaurant';
+}
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export default function App() {
+  const { lang, toggle, t } = useLang();
+  const [tabId, setTabId] = useState<MenuTab['id']>(initialTab);
+  const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
+  const tab = menu.find((m) => m.id === tabId)!;
+  const [activeCat, setActiveCat] = useState(tab.categories[0].id);
+  const lockSpy = useRef(false);
+  const lockTimer = useRef<number | undefined>(undefined);
+
+  const changeTab = (id: MenuTab['id']) => {
+    setTabId(id);
+    setQuery('');
+    setActiveCat(menu.find((m) => m.id === id)!.categories[0].id);
+    const url = new URL(window.location.href);
+    if (id === 'healthy') url.searchParams.set('tab', 'healthy');
+    else url.searchParams.delete('tab');
+    window.history.replaceState(null, '', url);
+  };
+
+  /* ---------- search across both tabs ---------- */
+  const results = useMemo(() => {
+    const q = normalize(deferredQuery);
+    if (!q) return null;
+    const seen = new Set<string>();
+    const out: { item: MenuItem; icon: IconKey; tab: MenuTab; category: string }[] = [];
+    for (const m of menu) {
+      for (const c of m.categories) {
+        for (const item of c.items) {
+          if (seen.has(item.id)) continue;
+          if (normalize(`${item.name.en} ${item.name.ar}`).includes(q)) {
+            seen.add(item.id);
+            out.push({ item, icon: c.icon, tab: m, category: c.name[lang] });
+          }
+        }
+      }
+    }
+    return out;
+  }, [deferredQuery, lang]);
+
+  /* ---------- scroll spy (IntersectionObserver, no layout reads on scroll) ---------- */
+  useEffect(() => {
+    if (results) return;
+    const ids = tab.categories.map((c) => c.id);
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const id = e.target.id.replace('cat-', '');
+          if (e.isIntersecting) visible.add(id);
+          else visible.delete(id);
+        }
+        if (lockSpy.current) return;
+        const first = ids.find((id) => visible.has(id));
+        if (first) setActiveCat(first);
+      },
+      // a thin band just under the sticky bar decides the current section
+      { rootMargin: `-${NAV_OFFSET + 8}px 0px -70% 0px` },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(`cat-${id}`);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [tab, results]);
+
+  const scrollToCategory = useCallback((id: string) => {
+    const el = document.getElementById(`cat-${id}`);
+    if (!el) return;
+    setActiveCat(id);
+    lockSpy.current = true;
+    window.clearTimeout(lockTimer.current);
+    lockTimer.current = window.setTimeout(() => (lockSpy.current = false), 900);
+    const top = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET - 8;
+    window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, []);
+
+  return (
+    <div className="min-h-dvh flex flex-col">
+      <a
+        href="#menu"
+        className="skip-link rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white"
+      >
+        {t(ui.skip)}
+      </a>
+      <Header lang={lang} onToggle={toggle} />
+
+      <main id="menu" className="mx-auto w-full max-w-3xl flex-1 px-safe pt-4 space-y-4">
+        <MainTabs tabs={menu} active={tabId} lang={lang} onChange={changeTab} />
+
+        <SearchBar
+          value={query}
+          onChange={setQuery}
+          placeholder={t(ui.searchPlaceholder)}
+          clearLabel={t(ui.clear)}
+        />
+
+        <div id={tabPanelId} role="tabpanel" aria-labelledby={tabButtonId(tabId)} className="space-y-4">
+          {results ? (
+            <section aria-live="polite" className="space-y-3 pb-4">
+              <h2 className="text-sm font-semibold text-muted">
+                {t(ui.results)} ({results.length})
+              </h2>
+              {results.length === 0 ? (
+                <p className="rounded-2xl bg-white border border-black/[0.06] p-6 text-center text-muted">
+                  {t(ui.noResults).replace('{q}', deferredQuery.trim())}
+                </p>
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {results.map(({ item, icon, tab: m, category }) => (
+                    <MenuItemCard
+                      key={item.id}
+                      item={item}
+                      icon={icon}
+                      lang={lang}
+                      tag={m.id === 'healthy' ? `${m.name[lang]} / ${category}` : category}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : (
+            <>
+              {tab.id === 'healthy' && <HealthyHighlights lang={lang} />}
+
+              <CategoryNav
+                categories={tab.categories}
+                active={activeCat}
+                lang={lang}
+                label={t(ui.categories)}
+                onSelect={scrollToCategory}
+              />
+
+              <div className="space-y-8 pb-4">
+                {tab.categories.map((c) => {
+                  const Icon = categoryIcons[c.icon];
+                  return (
+                    <section
+                      key={c.id}
+                      id={`cat-${c.id}`}
+                      aria-labelledby={`h-${c.id}`}
+                      className="menu-section"
+                    >
+                      <h2
+                        id={`h-${c.id}`}
+                        className="mb-3 flex items-center gap-2 text-xl font-display-i18n text-ink"
+                      >
+                        <span className="grid place-items-center size-8 rounded-lg bg-brand-50 text-brand">
+                          <Icon className="size-[18px]" aria-hidden />
+                        </span>
+                        {c.name[lang]}
+                        <span className="text-sm font-sans font-normal text-muted tabular-nums">
+                          {c.items.length}
+                        </span>
+                      </h2>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {c.items.map((item) => (
+                          <MenuItemCard key={item.id} item={item} icon={c.icon} lang={lang} />
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      </main>
+
+      <Footer lang={lang} showSkyGym={tab.id === 'healthy'} />
+    </div>
+  );
+}
