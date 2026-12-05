@@ -2,6 +2,7 @@ import { CalendarDays, Flame } from 'lucide-react';
 import type { IconKey, Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
 import { categoryIcons } from './icons';
+import { asset } from '../utils/asset';
 
 interface Props {
   item: MenuItem;
@@ -17,7 +18,7 @@ export function MenuItemCard({ item, icon, lang, tag }: Props) {
       <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-brand-50 grid place-items-center">
         {item.image ? (
           <img
-            src={item.image}
+            src={asset(item.image)}
             alt={item.name[lang]}
             width={64}
             height={64}

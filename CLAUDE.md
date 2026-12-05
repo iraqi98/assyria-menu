@@ -2,10 +2,10 @@
 
 A view-only digital menu (no cart, no ordering) for Assyria Restaurant (مطعم آشور) at Baghdad Airport. Most guests open it from a QR code on a phone.
 
-Stack: React + Vite + TypeScript + Tailwind CSS v4. Hosted on **GitHub Pages** (repo `iraqi98/assyria-menu`, public). Every push to `main` runs `.github/workflows/deploy.yml` (`npm ci && npm run build`, then publishes `dist/`).
+Stack: React + Vite + TypeScript + Tailwind CSS v4. Hosted on **GitHub Pages only** (repo `iraqi98/assyria-menu`, public; there are no Vercel or Firebase configs). Every push to `main` runs `.github/workflows/deploy.yml` (`npm ci && npm run build`, then publishes `dist/`).
 
 ```bash
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173/assyria-menu/  (base follows VITE_SITE_URL, see below)
 npm run build    # tsc --noEmit && vite build → dist/
 ```
 
@@ -27,8 +27,13 @@ npm run build    # tsc --noEmit && vite build → dist/
 | Share tags; `__SITE_URL__` is replaced at build time | `index.html`, `vite.config.ts` |
 
 - Shared items: "Grilled Chicken Breast" and "Grilled Fish" are each defined once (`grilledChickenBreast`, `grilledFish`) and used in both the Restaurant and Healthy tabs. Edit them in one place.
-- Site URL for og tags: `VITE_SITE_URL` (in CI it comes from the repo variable `SITE_URL`), else `https://$VERCEL_PROJECT_PRODUCTION_URL` if Vercel is ever used, else relative paths.
-- `base` in `vite.config.ts` is `'/'` because the site will run on a custom domain. The temporary URL https://iraqi98.github.io/assyria-menu/ breaks root paths (`/assets/...`). That's expected until the domain is added.
+- **`VITE_SITE_URL` controls the base path** (`vite.config.ts`). In CI it comes from the repo variable `SITE_URL`:
+  - empty → `base: '/assyria-menu/'`, and the site runs at https://iraqi98.github.io/assyria-menu/ (current setup)
+  - set (custom domain) → `base: '/'`
+  - Share tags (`og:url`, `og:image`) are always absolute: the custom domain if one is set, otherwise the github.io URL.
+- **Never hard-code root paths (`"/..."`) to public files.**
+  - In code, use `asset()` from `src/utils/asset.ts` (it prefixes `import.meta.env.BASE_URL`). Item images already go through it in `MenuItemCard`.
+  - In `index.html`, use `%BASE_URL%` (e.g. `%BASE_URL%favicon.svg`).
 - Commits use the GitHub noreply email (`217209951+iraqi98@users.noreply.github.com`). Keep it that way, because the repo is public.
 - `?tab=healthy` deep-links to the Healthy tab (for a Sky Gym QR code).
 
@@ -72,16 +77,17 @@ Do these steps once a domain is bought. The examples use `menu.example.com`; rep
    ```bash
    gh api -X PUT repos/iraqi98/assyria-menu/pages -F https_enforced=true
    ```
-5. **Share-tag URL.** Set the repo variable and redeploy:
+5. **Switch the build to the domain.** Setting `SITE_URL` changes `base` from `/assyria-menu/` to `/` automatically and points the share tags at the domain. No code change is needed:
    ```bash
    gh variable set SITE_URL --body "https://menu.example.com" -R iraqi98/assyria-menu
    gh workflow run deploy.yml -R iraqi98/assyria-menu
    ```
 6. **Verify.**
-   - The site loads at the domain root, with styles and assets.
+   - The site loads at the domain root, with styles and assets. The Network tab shows no 404s; paths are `/assets/...`, no longer `/assyria-menu/assets/...`.
    - View the page source: `og:image` should be `https://menu.example.com/og-image.png`.
    - Test a share preview in WhatsApp, or with the Facebook Sharing Debugger.
    - `/?tab=healthy` opens the Healthy tab.
+   - https://iraqi98.github.io/assyria-menu/ now redirects to the domain (GitHub handles this once the custom domain is set).
 7. **QR codes.** Generate them for the final domain: the main menu link, and `/?tab=healthy` for Sky Gym.
 
 **Rollback:** re-run the last good "Deploy to GitHub Pages" run (Actions tab → run → Re-run jobs), or `git revert` the bad commit and push.
