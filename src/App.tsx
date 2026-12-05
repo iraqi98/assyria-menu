@@ -7,7 +7,7 @@ import { MainTabs, tabButtonId, tabPanelId } from './components/MainTabs';
 import { MenuItemCard } from './components/MenuItemCard';
 import { SearchBar } from './components/SearchBar';
 import { categoryIcons } from './components/icons';
-import { menu, type IconKey, type MenuItem, type MenuTab } from './data/menu';
+import { menu, type MenuItem, type MenuTab } from './data/menu';
 import { normalize, ui, useLang } from './i18n';
 
 const NAV_OFFSET = 64; // sticky category bar height
@@ -45,14 +45,14 @@ export default function App() {
     const q = normalize(deferredQuery);
     if (!q) return null;
     const seen = new Set<string>();
-    const out: { item: MenuItem; icon: IconKey; tab: MenuTab; category: string }[] = [];
+    const out: { item: MenuItem; tab: MenuTab; category: string }[] = [];
     for (const m of menu) {
       for (const c of m.categories) {
         for (const item of c.items) {
           if (seen.has(item.id)) continue;
           if (normalize(`${item.name.en} ${item.name.ar}`).includes(q)) {
             seen.add(item.id);
-            out.push({ item, icon: c.icon, tab: m, category: c.name[lang] });
+            out.push({ item, tab: m, category: c.name[lang] });
           }
         }
       }
@@ -60,30 +60,42 @@ export default function App() {
     return out;
   }, [deferredQuery, lang]);
 
-  /* ---------- scroll spy (IntersectionObserver, no layout reads on scroll) ---------- */
+  /* ---------- scroll spy ----------
+   * An IntersectionObserver on a 1px line just under the sticky bar fires only when a
+   * section crosses it (no work on every scroll frame). On each crossing we pick the last
+   * section whose top has passed the line, so the first category is active at the very top
+   * and the last one at the very bottom. */
   useEffect(() => {
     if (results) return;
     const ids = tab.categories.map((c) => c.id);
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const id = e.target.id.replace('cat-', '');
-          if (e.isIntersecting) visible.add(id);
-          else visible.delete(id);
-        }
-        if (lockSpy.current) return;
-        const first = ids.find((id) => visible.has(id));
-        if (first) setActiveCat(first);
-      },
-      // a thin band just under the sticky bar decides the current section
-      { rootMargin: `-${NAV_OFFSET + 8}px 0px -70% 0px` },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(`cat-${id}`);
-      if (el) observer.observe(el);
+    const els = ids
+      .map((id) => document.getElementById(`cat-${id}`))
+      .filter((el): el is HTMLElement => !!el);
+    const line = NAV_OFFSET + 16;
+
+    const update = () => {
+      if (lockSpy.current) return;
+      let current = ids[0];
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= line) current = el.id.replace('cat-', '');
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = ids[ids.length - 1];
+      }
+      setActiveCat(current);
+    };
+
+    const observer = new IntersectionObserver(update, {
+      rootMargin: `-${line}px 0px -${Math.max(0, window.innerHeight - line - 1)}px 0px`,
     });
-    return () => observer.disconnect();
+    els.forEach((el) => observer.observe(el));
+    // also catch the top/bottom edges, where no section may cross the line
+    const onScrollEnd = () => update();
+    window.addEventListener('scrollend', onScrollEnd);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scrollend', onScrollEnd);
+    };
   }, [tab, results]);
 
   const scrollToCategory = useCallback((id: string) => {
@@ -129,12 +141,12 @@ export default function App() {
                 </p>
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {results.map(({ item, icon, tab: m, category }) => (
+                  {results.map(({ item, tab: m, category }) => (
                     <MenuItemCard
                       key={item.id}
                       item={item}
-                      icon={icon}
                       lang={lang}
+                      healthy={m.id === 'healthy'}
                       tag={m.id === 'healthy' ? `${m.name[lang]} / ${category}` : category}
                     />
                   ))}
@@ -177,7 +189,12 @@ export default function App() {
                       </h2>
                       <div className="grid gap-3 sm:grid-cols-2">
                         {c.items.map((item) => (
-                          <MenuItemCard key={item.id} item={item} icon={c.icon} lang={lang} />
+                          <MenuItemCard
+                            key={item.id}
+                            item={item}
+                            lang={lang}
+                            healthy={tab.id === 'healthy'}
+                          />
                         ))}
                       </div>
                     </section>

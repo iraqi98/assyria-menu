@@ -1,24 +1,29 @@
-import { Languages, UtensilsCrossed } from 'lucide-react';
+import { Languages } from 'lucide-react';
 import type { Lang } from '../data/menu';
+import logoUrl from '../assets/assyria-logo.webp';
+
+/** Logo is 333×96 (2× for crisp phones), shown at 48px tall. */
+export const LOGO_ALT = 'Assyria Restaurant – Baghdad Airport';
+const LOGO_H = 48;
+const LOGO_W = Math.round((333 / 96) * LOGO_H); // 167
 
 export function Header({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
   return (
     <header className="bg-white">
-      <div className="mx-auto max-w-3xl px-safe py-4 flex items-center justify-between gap-3">
-        {/* The wordmark stays English and LTR in both languages */}
-        <div dir="ltr" translate="no" className="flex items-center gap-3 min-w-0">
-          <span className="grid place-items-center size-10 shrink-0 rounded-xl bg-brand text-white">
-            <UtensilsCrossed className="size-6" strokeWidth={2.2} aria-hidden />
-          </span>
-          <div className="leading-tight min-w-0">
-            <h1 className="font-display text-[1.15rem] min-[400px]:text-[1.3rem] sm:text-2xl font-extrabold text-ink whitespace-nowrap">
-              Assyria Restaurant
-            </h1>
-            <p className="font-sans text-[0.65rem] font-semibold tracking-[0.28em] text-muted">
-              BAGHDAD AIRPORT
-            </p>
-          </div>
-        </div>
+      <div className="mx-auto max-w-3xl px-safe py-3 flex items-center justify-between gap-3">
+        {/* The logo image is the page heading; its alt text is the heading's accessible name */}
+        <h1 className="shrink-0">
+          <img
+            src={logoUrl}
+            alt={LOGO_ALT}
+            width={LOGO_W}
+            height={LOGO_H}
+            decoding="async"
+            fetchPriority="high"
+            className="block"
+            style={{ width: LOGO_W, height: LOGO_H }}
+          />
+        </h1>
 
         <button
           type="button"

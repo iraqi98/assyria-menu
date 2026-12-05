@@ -18,6 +18,10 @@ export const ui = {
   phone: { en: 'Phone', ar: 'هاتف' },
   categories: { en: 'Menu sections', ar: 'أقسام المنيو' },
   rights: { en: 'Prices in Iraqi Dinar', ar: 'الأسعار بالدينار العراقي' },
+  imagesNote: {
+    en: 'Images are for illustration only',
+    ar: 'الصور للتوضيح فقط وقد يختلف التقديم',
+  },
 } satisfies Record<string, Localized>;
 
 export function formatPrice(price: number, lang: Lang) {

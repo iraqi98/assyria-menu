@@ -33,15 +33,21 @@ npm run build    # tsc --noEmit && vite build → dist/
   - Share tags (`og:url`, `og:image`) are always absolute: the custom domain if one is set, otherwise the github.io URL.
 - **Never hard-code root paths (`"/..."`) to public files.**
   - In code, use `asset()` from `src/utils/asset.ts` (it prefixes `import.meta.env.BASE_URL`). Item images already go through it in `MenuItemCard`.
-  - In `index.html`, use `%BASE_URL%` (e.g. `%BASE_URL%favicon.svg`).
+  - In `index.html`, write plain root paths (`/favicon-32.png`). Vite adds the base itself in dev and in build. Don't use `%BASE_URL%` there: the dev server prefixes the base a second time.
 - Commits use the GitHub noreply email (`217209951+iraqi98@users.noreply.github.com`). Keep it that way, because the repo is public.
 - `?tab=healthy` deep-links to the Healthy tab (for a Sky Gym QR code).
 
 ## Brand identity
 
 - Background: white / very light (`--color-surface` #f6f8fb). Primary blue **#2B63A9** (`brand`), darker blue #1F4C85 (`brand-dark`). Ink #1F2328. Muted text #5F6672 (keeps ≥4.5:1 contrast).
-- Wordmark: "Assyria Restaurant" in bold Playfair Display (one colour), "BAGHDAD AIRPORT" small and tracked below it, with a fork-and-knife icon (lucide `UtensilsCrossed`). The wordmark stays English/LTR in both languages and carries `translate="no"`.
-- Fonts: Playfair Display for headings (English), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
+- **Logo (real Assyria logo):** crossed spoon & fork above "Assyria Restaurant" (bold serif) and "BAGHDAD AIRPORT", black on transparent.
+  - Master file: `src/assets/assyria-logo.png` (1518×437, trimmed, stray speck removed).
+  - Header uses `src/assets/assyria-logo.webp` (333×96, i.e. 2× of the 48px display height), rendered at a fixed 167×48 so nothing shifts while it loads. The image sits inside the `h1`, with alt "Assyria Restaurant – Baghdad Airport" (no hidden duplicate text).
+  - The footer uses the same WebP turned white with CSS (`brightness-0 invert`) on the dark background.
+  - Icons are cut from the logo's spoon & fork, white on brand blue: `public/favicon-32.png`, `public/favicon-48.png` (rounded), `public/apple-touch-icon.png` (180×180, square; iOS rounds it).
+  - `public/og-image.png` (1200×630) has the logo, "مطعم آشور · المنيو الرقمي", and the rosette band.
+  - Don't redraw the logo as text or an icon font; always use the image files.
+- Fonts: Playfair Display for English headings (the logo itself is an image), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
 - Signature element: the glazed-brick **rosette band** under the header (`.rosette-band` in `src/index.css`). It's the one decorative flourish; keep everything else quiet.
 - Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold blue with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
 - Arabic switches the page to RTL (`dir="rtl"`). An inline script in `index.html` applies the saved language before first paint, so there's no flash.

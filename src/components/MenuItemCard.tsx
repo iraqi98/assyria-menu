@@ -1,24 +1,24 @@
-import { CalendarDays, Flame } from 'lucide-react';
-import type { IconKey, Lang, MenuItem } from '../data/menu';
+import { CalendarDays, Flame, UtensilsCrossed } from 'lucide-react';
+import type { Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
-import { categoryIcons } from './icons';
 import { asset } from '../utils/asset';
 
 interface Props {
   item: MenuItem;
-  icon: IconKey;
   lang: Lang;
   tag?: string;
+  /** Show the Healthy-tab photo when the item has one */
+  healthy?: boolean;
 }
 
-export function MenuItemCard({ item, icon, lang, tag }: Props) {
-  const Icon = categoryIcons[icon];
+export function MenuItemCard({ item, lang, tag, healthy = false }: Props) {
+  const image = (healthy && item.healthyImage) || item.image;
   return (
     <article className="flex gap-3.5 rounded-2xl bg-white p-3 border border-black/[0.06]">
-      <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-brand-50 grid place-items-center">
-        {item.image ? (
+      <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-brand-50 grid place-items-center border border-brand/10">
+        {image ? (
           <img
-            src={asset(item.image)}
+            src={asset(image)}
             alt={item.name[lang]}
             width={64}
             height={64}
@@ -27,7 +27,8 @@ export function MenuItemCard({ item, icon, lang, tag }: Props) {
             className="size-full object-cover"
           />
         ) : (
-          <Icon className="size-7 text-brand/55" strokeWidth={1.6} aria-hidden />
+          // Same Assyria placeholder for every item without a photo
+          <UtensilsCrossed className="size-7 text-brand/45" strokeWidth={1.6} aria-hidden />
         )}
       </div>
 

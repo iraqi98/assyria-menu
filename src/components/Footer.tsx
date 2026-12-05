@@ -1,4 +1,6 @@
-import { Dumbbell, MapPin, Phone, UtensilsCrossed } from 'lucide-react';
+import { Dumbbell, MapPin, Phone } from 'lucide-react';
+import logoUrl from '../assets/assyria-logo.webp';
+import { LOGO_ALT } from './Header';
 import { assyriaContact, skyGymContact } from '../config';
 import type { Lang } from '../data/menu';
 import { ui } from '../i18n';
@@ -14,13 +16,17 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
   return (
     <footer className="mt-10 bg-ink text-white">
       <div className="mx-auto max-w-3xl px-safe pt-8 pb-safe space-y-6">
-        <div dir="ltr" translate="no" className="flex items-center gap-3">
-          <UtensilsCrossed className="size-6 text-brand-100" aria-hidden />
-          <div className="leading-tight">
-            <p className="font-display text-xl font-extrabold">Assyria Restaurant</p>
-            <p className="text-[0.65rem] tracking-[0.28em] text-white/70">BAGHDAD AIRPORT</p>
-          </div>
-        </div>
+        {/* Same logo as the header, turned white for the dark footer */}
+        <img
+          src={logoUrl}
+          alt={LOGO_ALT}
+          width={139}
+          height={40}
+          loading="lazy"
+          decoding="async"
+          className="block brightness-0 invert"
+          style={{ width: 139, height: 40 }}
+        />
 
         {hasAssyria && (
           <div className="space-y-2">
@@ -76,7 +82,10 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
           </div>
         )}
 
-        <p className="text-xs text-white/70">{ui.rights[lang]}</p>
+        <div className="space-y-1 text-xs text-white/70">
+          <p>{ui.rights[lang]}</p>
+          <p>{ui.imagesNote[lang]}</p>
+        </div>
       </div>
     </footer>
   );
