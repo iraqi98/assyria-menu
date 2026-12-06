@@ -203,6 +203,7 @@ input {
 
 /* Every menu card is a clay tablet: terracotta, fine grain, slightly irregular corners
    (one shared radius), and a few cuneiform wedges in the top corner.
+   The grain is kept faint (at most 8% opacity) so text sits on a near-smooth surface.
    Performance: the grain is a single 64x64 PNG tile (~1 KB, inlined by Vite and decoded once),
    so no SVG filter is computed per card. */
 .clay-card {
@@ -223,7 +224,7 @@ input {
   width: 36px;
   height: 18px;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.4; /* faint, so the wedges don't pull the eye from the text */
   background: no-repeat center / contain;
   /* pattern A: horizontal wedges + one vertical */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cg fill='%237a5a3a' stroke='%237a5a3a' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 3l5 2.2-5 2.2z'/%3E%3Cpath d='M7 5.2h8'/%3E%3Cpath d='M2 11l5 2.2-5 2.2z'/%3E%3Cpath d='M7 13.2h8'/%3E%3Cpath d='M19.8 2l2.2 5 2.2-5z'/%3E%3Cpath d='M22 7v11'/%3E%3Cpath d='M28 8l5 2.2-5 2.2z'/%3E%3Cpath d='M33 10.2h6'/%3E%3C/g%3E%3C/svg%3E");
@@ -249,9 +250,9 @@ input {
 }
 /* darker text tones on clay keep contrast >= 4.5:1, even on the darkest grain */
 .clay-card .text-muted {
-  color: #5a4532; /* 4.8:1 on the darkest grain pixel (#d1ba9e) */
+  color: #483625; /* 7.9:1 on clay, 7.0:1 on the darkest grain pixel (#dec7ad) */
 }
 .clay-card .text-brand,
 .clay-card .text-price {
-  color: var(--color-brand); /* lapis: 7.1:1 on clay, 5.5:1 on the darkest grain */
+  color: var(--color-brand); /* lapis: 7.1:1 on clay, 6.3:1 on the darkest grain */
 }

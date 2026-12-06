@@ -71,28 +71,28 @@ export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = 
           </span>
         )}
         {tag && <span className="mb-0.5 text-xs font-medium text-brand">{tag}</span>}
-        <h3 className="text-[0.95rem] font-semibold leading-snug text-ink">{item.name[lang]}</h3>
+        <h3 className="text-base font-semibold leading-snug text-ink">{item.name[lang]}</h3>
 
         {description && (
-          <p className="mt-0.5 text-sm text-muted">{description[lang]}</p>
+          <p className="mt-0.5 text-sm leading-[1.6] font-medium text-muted">{description[lang]}</p>
         )}
 
         {options && (
-          <p className="mt-1 text-[0.8rem] text-muted leading-snug">
-            <span className="font-medium text-ink/80">{ui.sideChoice[lang]}: </span>
+          <p className="mt-1 text-sm leading-[1.6] font-medium text-muted">
+            <span className="font-semibold text-ink/80">{ui.sideChoice[lang]}: </span>
             {options.map((o) => o[lang]).join(` ${ui.or[lang]} `)}
           </p>
         )}
 
         <div className="mt-auto pt-2 flex flex-wrap items-center gap-1.5">
           {item.schedule && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-badge px-2 py-0.5 text-xs font-medium text-badge-ink">
+            <span className="inline-flex items-center gap-1 rounded-full bg-badge px-2 py-0.5 text-[13px] font-medium text-badge-ink">
               <CalendarDays className="size-3.5" aria-hidden />
               {item.schedule[lang]}
             </span>
           )}
           {item.kcal && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-kcal px-2 py-0.5 text-xs font-semibold text-kcal-ink">
+            <span className="inline-flex items-center gap-1 rounded-full bg-kcal px-2 py-0.5 text-[13px] font-semibold text-kcal-ink">
               <Flame className="size-3.5" aria-hidden />
               <span dir="ltr">{item.kcal} kcal</span>
               {item.kcalNote && <span className="font-normal">({item.kcalNote[lang]})</span>}
