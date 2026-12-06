@@ -60,7 +60,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 - **Colors: "Nimrud Palace"** (Assyrian palace: alabaster, lapis, gold). All tokens are in `@theme` in `src/index.css`. Use the tokens, never raw hex, in components.
   - Page: warm alabaster `#f5efe6` (`surface`). Raised surfaces (header, tabs, chips, search, Healthy offer cards, dialog): warm paper `#fffcf7` (`paper`), never plain white.
   - Primary: deep lapis **#1F3F7A** (`brand`), darker #162F5C (`brand-dark`). Ink #2A2420, muted #6B5F52. Footer: deep lapis night #172A4F (`footer`).
-  - **Gold is ornament only, never text** (even darkened, it turns brown). Gold `#d4a94a` (`gold`) is for icons on lapis and for rules; `#b8892e` (`gold-deep`) is for hairlines. It's used on: the rosettes (gold on lapis, gold edges), the 2px rule under the section bar, the rule under each section heading, the active tab border, section and Healthy-offer icons (gold on a lapis square), the Healthy offer cards' thin border, and the schedule badge fill (`badge` #d9b25a with dark ink on it).
+  - **Gold is ornament only, never text** (even darkened, it turns brown). Gold `#d4a94a` (`gold`) is for icons on lapis and for rules; `#b8892e` (`gold-deep`) is for hairlines. It's used on: the 1px rule under the header, the 2px rule under the section bar, the rule under each section heading, the active tab border, section and Healthy-offer icons (gold on a lapis square), the Healthy offer cards' thin border, and the schedule badge fill (`badge` #d9b25a with dark ink on it).
   - Prices are lapis everywhere, including on clay.
   - Contrast: every text pair is ≥4.5:1. Text on clay is checked against the darkest grain pixel (#d1ba9e), not the base clay. The numbers are in comments next to each token.
   - `theme-color` is #1f3f7a. The favicons, apple-touch-icon and og-image use the same lapis.
@@ -73,7 +73,7 @@ npm run build    # tsc --noEmit && vite build → dist/
   - `public/og-image.png` (1200×630) has the logo, "مطعم آشور · المنيو الرقمي", and the rosette band.
   - Don't redraw the logo as text or an icon font; always use the image files.
 - Fonts: Playfair Display for English headings (the logo itself is an image), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
-- Signature element: the glazed-brick **rosette band** under the header (`.rosette-band` in `src/index.css`). It's the one decorative flourish; keep everything else quiet.
+- Under the header there's only a thin 1px gold rule (`border-gold-deep`) separating it from the content. The glazed-brick rosette band was removed from the site (it remains only in `og-image.png`). Keep the decoration quiet.
 - Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold lapis with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
 - Arabic switches the page to RTL (`dir="rtl"`). An inline script in `index.html` applies the saved language before first paint, so there's no flash.
 - Quality floor: every tap target is ≥44px, focus rings are visible (`:focus-visible`), reduced motion is respected, safe-area insets are handled, and nothing scrolls sideways at 375px.

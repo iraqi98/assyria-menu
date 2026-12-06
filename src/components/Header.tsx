@@ -10,7 +10,7 @@ const LOGO_W = Math.round((333 / 96) * LOGO_H); // 167
 
 export function Header({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
   return (
-    <header className="bg-paper">
+    <header className="bg-paper border-b border-gold-deep">
       <div className="mx-auto max-w-3xl px-safe py-3 flex items-center justify-between gap-2 min-[360px]:gap-3">
         {/* The logo image is the page heading; its alt text is the heading's accessible name */}
         <h1 className="shrink-0">
@@ -40,7 +40,6 @@ export function Header({ lang, onToggle }: { lang: Lang; onToggle: () => void })
           </button>
         </div>
       </div>
-      <div className="rosette-band" aria-hidden />
     </header>
   );
 }
