@@ -43,14 +43,16 @@ function IconRow({ links, lang, variant }: { links: IconLink[]; lang: Lang; vari
 export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }) {
   const { phone, whatsapp, instagram } = assyriaContact;
 
+  const mapLink: IconLink = {
+    href: assyria.mapUrl,
+    label: `${ui.viewOnMap[lang]}: ${assyria.address[lang]}`,
+    icon: <MapPin className="size-5" aria-hidden />,
+    external: true,
+  };
+
   // Assyria row: the map pin now; the restaurant's own accounts join it once filled in config.ts
   const assyriaLinks: IconLink[] = [
-    {
-      href: assyria.mapUrl,
-      label: `${ui.viewOnMap[lang]}: ${assyria.address[lang]}`,
-      icon: <MapPin className="size-5" aria-hidden />,
-      external: true,
-    },
+    mapLink,
     ...(instagram
       ? [{ href: `https://instagram.com/${instagram}`, label: `Assyria ${ui.onInstagram[lang]}`, icon: <InstagramIcon className="size-5" />, external: true }]
       : []),
@@ -61,6 +63,8 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
       ? [{ href: `tel:${phone}`, label: `${ui.callPhone[lang]} Assyria`, icon: <Phone className="size-5" aria-hidden />, external: false }]
       : []),
   ];
+
+  const assyriaRow = showSkyGym ? assyriaLinks.filter((l) => l !== mapLink) : assyriaLinks;
 
   const skyGymLinks: IconLink[] = [
     { href: skyGym.instagram, label: `${skyGym.name} ${ui.onInstagram[lang]}`, icon: <InstagramIcon className="size-5" />, external: true },
@@ -73,6 +77,7 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
       icon: <Globe className="size-5" aria-hidden />,
       external: true,
     },
+    mapLink, // same place, so on the Healthy tab the pin lives inside the card
   ];
 
   return (
@@ -90,7 +95,9 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
           style={{ width: 139, height: 40 }}
         />
 
-        <IconRow links={assyriaLinks} lang={lang} variant="assyria" />
+        {/* On the Healthy tab the map pin moves into the Sky Gym card, so it isn't shown twice;
+            Assyria's own accounts (once set) still show here on both tabs */}
+        {assyriaRow.length > 0 && <IconRow links={assyriaRow} lang={lang} variant="assyria" />}
 
         {/* Sky Gym partner card (Healthy tab): their own look, black with a red accent */}
         {showSkyGym && (
@@ -107,7 +114,7 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
                   Fitness &amp; Wellness
                 </p>
               </div>
-              <span className="self-start rounded-full bg-[#e53935] px-2 py-0.5 text-[0.7rem] font-bold text-white">
+              <span className="self-start whitespace-nowrap rounded-full bg-[#e53935] px-2 py-0.5 text-[0.7rem] font-bold text-white">
                 {skyGym.hours[lang]}
               </span>
             </div>

@@ -78,10 +78,11 @@ export default function App() {
   }, [deferredQuery, lang]);
 
   /* ---------- scroll spy ----------
-   * An IntersectionObserver on a 1px line just under the sticky bar fires only when a
-   * section crosses it (no work on every scroll frame). On each crossing we pick the last
-   * section whose top has passed the line, so the first category is active at the very top
-   * and the last one at the very bottom. */
+   * An IntersectionObserver on a 1px line just under the sticky bar fires when a section
+   * crosses it; we then pick the last section whose top has passed the line.
+   * The last section is often too short to ever reach that line, so a cheap, rAF-throttled
+   * scroll listener (not just `scrollend`, which Safari lacks) activates it whenever the page
+   * is scrolled to the bottom. */
   useEffect(() => {
     if (results) return;
     const ids = tab.categories.map((c) => c.id);
@@ -89,6 +90,8 @@ export default function App() {
       .map((id) => document.getElementById(`cat-${id}`))
       .filter((el): el is HTMLElement => !!el);
     const line = NAV_OFFSET + 16;
+    const atBottom = () =>
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
 
     const update = () => {
       if (lockSpy.current) return;
@@ -96,9 +99,7 @@ export default function App() {
       for (const el of els) {
         if (el.getBoundingClientRect().top <= line) current = el.id.replace('cat-', '');
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        current = ids[ids.length - 1];
-      }
+      if (atBottom()) current = ids[ids.length - 1];
       setActiveCat(current);
     };
 
@@ -106,11 +107,31 @@ export default function App() {
       rootMargin: `-${line}px 0px -${Math.max(0, window.innerHeight - line - 1)}px 0px`,
     });
     els.forEach((el) => observer.observe(el));
-    // also catch the top/bottom edges, where no section may cross the line
+
+    // Bottom edge: checked on every scroll event (one rAF per frame at most)
+    let raf = 0;
+    let wasAtBottom = false;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const bottom = atBottom();
+        if (bottom) {
+          if (!lockSpy.current) setActiveCat(ids[ids.length - 1]);
+        } else if (wasAtBottom) {
+          update(); // just left the bottom: recompute from section positions
+        }
+        wasAtBottom = bottom;
+      });
+    };
+    // scrollend (where supported) also settles the top edge after a fling
     const onScrollEnd = () => update();
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('scrollend', onScrollEnd);
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('scrollend', onScrollEnd);
     };
   }, [tab, results]);
