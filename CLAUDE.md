@@ -47,7 +47,7 @@ npm run build    # tsc --noEmit && vite build → dist/
   - Pauses when the tab is hidden and resumes on return only if it was playing.
   - The choice is saved in localStorage (`assyria-menu-music`) but never autoplays.
   - The equalizer bars animation is turned off under `prefers-reduced-motion`.
-- **Footer:** the logo, then an icon-only "View on map" pin (44px; its aria-label includes `assyria.address`, and the address isn't shown as text), Assyria contact links when set, and the Sky Gym block on the Healthy tab. There are no price or image disclaimer lines.
+- **Footer** (centered in both languages, with no repeated info): the white logo, then a row of round 44px icons. Today that's only the map pin (its aria-label includes `assyria.address`; the address isn't shown as text). Assyria's own accounts join the same row once filled in `config.ts`. On the Healthy tab, a compact Sky Gym card follows (max-width 420px, centered, in their colors: black `#0d0d0d`, a thin red `#e53935` top border, red icons on hover). It has a bold "SKY GYM" with "Fitness & Wellness" under it, an "Open 24h" badge, and five icons (Instagram, Facebook, WhatsApp, phone, website). The phone and address aren't shown as text; the icons cover them.
 - **Images:** all photos are approved by the restaurant (Unsplash, Pexels and Assyria's own photos; see `public/images/CREDITS.md`).
 
 ## Brand identity
