@@ -70,10 +70,10 @@ npm run build    # tsc --noEmit && vite build → dist/
   - Header uses `src/assets/assyria-logo.webp` (333×96, i.e. 2× of the 48px display height), rendered at a fixed 167×48 so nothing shifts while it loads. The image sits inside the `h1`, with alt "Assyria Restaurant – Baghdad Airport" (no hidden duplicate text).
   - The footer uses the same WebP turned white with CSS (`brightness-0 invert`) on the dark background.
   - Icons are cut from the logo's spoon & fork, white on lapis #1f3f7a: `public/favicon-32.png`, `public/favicon-48.png` (rounded), `public/apple-touch-icon.png` (180×180, square; iOS rounds it).
-  - `public/og-image.png` (1200×630) has the logo, "مطعم آشور · المنيو الرقمي", and the rosette band.
+  - `public/og-image.png` (1200×630) has the logo, "مطعم آشور · المنيو الرقمي", and a thin gold rule near the bottom (no rosette band).
   - Don't redraw the logo as text or an icon font; always use the image files.
 - Fonts: Playfair Display for English headings (the logo itself is an image), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
-- Under the header there's only a thin 1px gold rule (`border-gold-deep`) separating it from the content. The glazed-brick rosette band was removed from the site (it remains only in `og-image.png`). Keep the decoration quiet.
+- Under the header there's only a thin 1px gold rule (`border-gold-deep`) separating it from the content. The glazed-brick rosette band was removed, from the site and from `og-image.png`. Keep the decoration quiet.
 - Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold lapis with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
 - Arabic switches the page to RTL (`dir="rtl"`). An inline script in `index.html` applies the saved language before first paint, so there's no flash.
 - Quality floor: every tap target is ≥44px, focus rings are visible (`:focus-visible`), reduced motion is respected, safe-area insets are handled, and nothing scrolls sideways at 375px.
