@@ -47,6 +47,8 @@ npm run build    # tsc --noEmit && vite build → dist/
   - Pauses when the tab is hidden and resumes on return only if it was playing.
   - The choice is saved in localStorage (`assyria-menu-music`) but never autoplays.
   - The equalizer bars animation is turned off under `prefers-reduced-motion`.
+- **Footer:** the logo, then an icon-only "View on map" pin (44px; its aria-label includes `assyria.address`, and the address isn't shown as text), Assyria contact links when set, and the Sky Gym block on the Healthy tab. There are no price or image disclaimer lines.
+- **Images:** all photos are approved by the restaurant (Unsplash, Pexels and Assyria's own photos; see `public/images/CREDITS.md`).
 
 ## Brand identity
 

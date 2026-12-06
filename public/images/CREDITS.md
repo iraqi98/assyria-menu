@@ -68,9 +68,9 @@ Licensed under the [Pexels License](https://www.pexels.com/license/): free to us
 | `pasta-caponata.webp` | [Nano Erdozain](https://www.pexels.com/@nano-erdozain-120534369/) | [pexels.com](https://www.pexels.com/photo/delicious-rigatoni-pasta-in-tomato-sauce-29039066/) | 1600×1600 |
 | `spanish-tortilla.webp` | [MikeGz](https://www.pexels.com/@mikegz-400576129/) | [pexels.com](https://www.pexels.com/photo/food-on-plate-14941246/) | 1600×2400 |
 
-## Assyria's existing online menu (19 photos)
+## Assyria's own menu photos (19 photos)
 
-Taken from the restaurant's current menu at https://spark.faya.dev/en/AssyriaRestaurant (original files). **Rights are unconfirmed:** several of the restaurant's original photos turned out to be stock/web images, so get the restaurant to confirm before publishing.
+Taken from the restaurant's current menu at https://spark.faya.dev/en/AssyriaRestaurant (original files). **Approved by Assyria Restaurant for use in this menu (2026-12-06).**
 
 | File | Original URL | Original size |
 |---|---|---|

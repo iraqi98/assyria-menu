@@ -28,20 +28,18 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
           style={{ width: 139, height: 40 }}
         />
 
-        {/* Location: shown on both tabs */}
-        <div className="space-y-2">
-          <a
-            href={assyria.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark active:bg-brand-dark"
-          >
-            <MapPin className="size-4" aria-hidden />
-            {ui.viewOnMap[lang]}
-            <span className="sr-only"> {ui.opensNewTab[lang]}</span>
-          </a>
-          <p className="text-sm text-white/90">{assyria.address[lang]}</p>
-        </div>
+        {/* Location (both tabs): icon-only pin, same style as the Sky Gym icons.
+            The address isn't shown; it's part of the accessible name. */}
+        <a
+          href={assyria.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${ui.viewOnMap[lang]}: ${assyria.address[lang]} ${ui.opensNewTab[lang]}`}
+          title={ui.viewOnMap[lang]}
+          className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 active:bg-white/25"
+        >
+          <MapPin className="size-5" aria-hidden />
+        </a>
 
         {hasAssyria && (
           <div className="space-y-2">
@@ -130,10 +128,6 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
           </div>
         )}
 
-        <div className="space-y-1 text-xs text-white/70">
-          <p>{ui.rights[lang]}</p>
-          <p>{ui.imagesNote[lang]}</p>
-        </div>
       </div>
     </footer>
   );
