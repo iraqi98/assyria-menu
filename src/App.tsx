@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { HealthyHighlights } from './components/HealthyHighlights';
 import { MainTabs, tabButtonId, tabPanelId } from './components/MainTabs';
 import { MenuItemCard } from './components/MenuItemCard';
+import { ItemDialog } from './components/ItemDialog';
 import { SearchBar } from './components/SearchBar';
 import { categoryIcons } from './components/icons';
 import { menu, type MenuItem, type MenuTab } from './data/menu';
@@ -29,6 +30,19 @@ export default function App() {
   const [activeCat, setActiveCat] = useState(tab.categories[0].id);
   const lockSpy = useRef(false);
   const lockTimer = useRef<number | undefined>(undefined);
+
+  /* ---------- photo dialog ---------- */
+  const [selected, setSelected] = useState<{ item: MenuItem; healthy: boolean } | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const openItem = useCallback((item: MenuItem, healthy: boolean, opener: HTMLElement) => {
+    openerRef.current = opener;
+    setSelected({ item, healthy });
+  }, []);
+  const closeItem = useCallback(() => {
+    setSelected(null);
+    // give focus back to the card that opened the dialog
+    requestAnimationFrame(() => openerRef.current?.focus({ preventScroll: true }));
+  }, []);
 
   const changeTab = (id: MenuTab['id']) => {
     setTabId(id);
@@ -147,6 +161,7 @@ export default function App() {
                       item={item}
                       lang={lang}
                       healthy={m.id === 'healthy'}
+                      onOpen={(el) => openItem(item, m.id === 'healthy', el)}
                       tag={m.id === 'healthy' ? `${m.name[lang]} / ${category}` : category}
                     />
                   ))}
@@ -194,6 +209,7 @@ export default function App() {
                             item={item}
                             lang={lang}
                             healthy={tab.id === 'healthy'}
+                            onOpen={(el) => openItem(item, tab.id === 'healthy', el)}
                           />
                         ))}
                       </div>
@@ -205,6 +221,15 @@ export default function App() {
           )}
         </div>
       </main>
+
+      {selected && (
+        <ItemDialog
+          item={selected.item}
+          healthy={selected.healthy}
+          lang={lang}
+          onClose={closeItem}
+        />
+      )}
 
       <Footer lang={lang} showSkyGym={tab.id === 'healthy'} />
     </div>

@@ -108,3 +108,42 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- item photo dialog ---------- */
+.item-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(92vw, 440px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  overflow: visible;
+}
+.item-dialog::backdrop {
+  background: rgb(15 23 42 / 0.6);
+  backdrop-filter: blur(2px);
+}
+.item-dialog[open] .item-dialog-panel {
+  animation: item-dialog-in 200ms ease-out;
+}
+.item-dialog[open]::backdrop {
+  animation: item-dialog-fade 200ms ease-out;
+}
+@keyframes item-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes item-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-dialog[open] .item-dialog-panel,
+  .item-dialog[open]::backdrop {
+    animation: none;
+  }
+}

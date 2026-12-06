@@ -36,6 +36,11 @@ npm run build    # tsc --noEmit && vite build → dist/
   - In `index.html`, write plain root paths (`/favicon-32.png`). Vite adds the base itself in dev and in build. Don't use `%BASE_URL%` there: the dev server prefixes the base a second time.
 - Commits use the GitHub noreply email (`217209951+iraqi98@users.noreply.github.com`). Keep it that way, because the repo is public.
 - `?tab=healthy` deep-links to the Healthy tab (for a Sky Gym QR code).
+- **Photo dialog** (`src/components/ItemDialog.tsx`): tapping a card that has a photo opens a native `<dialog>` (`showModal()`) with the 800px photo, name, price, description, options and kcal.
+  - Closes via the X, Esc, a backdrop click, or a downward swipe on the photo.
+  - Focus moves to the X, then returns to the card on close. Page scroll is locked while it's open. The open animation is turned off under `prefers-reduced-motion`.
+  - Cards without a photo aren't clickable, since the dialog would only repeat the card.
+  - Card thumbnails are 88px (`size-22`).
 
 ## Brand identity
 

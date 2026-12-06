@@ -18,6 +18,8 @@ export const ui = {
   phone: { en: 'Phone', ar: 'هاتف' },
   categories: { en: 'Menu sections', ar: 'أقسام المنيو' },
   rights: { en: 'Prices in Iraqi Dinar', ar: 'الأسعار بالدينار العراقي' },
+  viewPhoto: { en: 'View photo', ar: 'عرض الصورة' },
+  close: { en: 'Close', ar: 'إغلاق' },
   imagesNote: {
     en: 'Images are for illustration only',
     ar: 'الصور للتوضيح فقط وقد يختلف التقديم',

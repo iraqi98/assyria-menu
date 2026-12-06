@@ -9,26 +9,54 @@ interface Props {
   tag?: string;
   /** Show the Healthy-tab photo when the item has one */
   healthy?: boolean;
+  /** Opens the photo dialog; only offered for items that have a photo */
+  onOpen?: (opener: HTMLElement) => void;
 }
 
-export function MenuItemCard({ item, lang, tag, healthy = false }: Props) {
+export function MenuItemCard({ item, lang, tag, healthy = false, onOpen }: Props) {
   const image = (healthy && item.healthyImage) || item.image;
+  const clickable = Boolean(image && onOpen);
   return (
-    <article className="flex gap-3.5 rounded-2xl bg-white p-3 border border-black/[0.06]">
-      <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-brand-50 grid place-items-center border border-brand/10">
-        {image ? (
+    <article
+      className={`relative flex gap-3.5 rounded-2xl bg-white p-3 border border-black/[0.06] ${
+        clickable
+          ? 'cursor-pointer transition-[border-color,box-shadow] hover:border-brand/30 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-brand has-[button:focus-visible]:ring-offset-2'
+          : ''
+      }`}
+    >
+      <div className="size-22 shrink-0 overflow-hidden rounded-xl bg-brand-50 grid place-items-center border border-brand/10">
+        {image && clickable ? (
+          // The button sits on the photo; its ::before covers the whole card, so the card is one tap target
+          <button
+            type="button"
+            onClick={(e) => onOpen!(e.currentTarget)}
+            aria-haspopup="dialog"
+            aria-label={`${ui.viewPhoto[lang]}: ${item.name[lang]}`}
+            className="size-full focus-visible:outline-none before:absolute before:inset-0 before:rounded-2xl before:content-['']"
+          >
+            <img
+              src={asset(image)}
+              alt=""
+              width={88}
+              height={88}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
+            />
+          </button>
+        ) : image ? (
           <img
             src={asset(image)}
             alt={item.name[lang]}
-            width={64}
-            height={64}
+            width={88}
+            height={88}
             loading="lazy"
             decoding="async"
             className="size-full object-cover"
           />
         ) : (
           // Same Assyria placeholder for every item without a photo
-          <UtensilsCrossed className="size-7 text-brand/45" strokeWidth={1.6} aria-hidden />
+          <UtensilsCrossed className="size-8 text-brand/45" strokeWidth={1.6} aria-hidden />
         )}
       </div>
 
