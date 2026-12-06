@@ -6,6 +6,7 @@ import { assyria, assyriaContact, skyGym } from '../config';
 import type { Lang } from '../data/menu';
 import { ui } from '../i18n';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './icons';
+import { TreeOfLife } from './heritage/TreeOfLife';
 
 interface IconLink {
   href: string;
@@ -81,8 +82,10 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
   ];
 
   return (
-    <footer className="mt-10 bg-ink text-white">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-safe pt-8 pb-safe text-center">
+    <footer className="relative mt-10 overflow-hidden bg-ink text-white">
+      {/* Assyrian sacred tree, very faint, behind the middle of the footer */}
+      <TreeOfLife className="pointer-events-none absolute left-1/2 top-1/2 h-[92%] max-h-[280px] -translate-x-1/2 -translate-y-1/2 text-white opacity-[0.07]" />
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-5 px-safe pt-8 pb-safe text-center">
         {/* Same logo as the header, turned white for the dark footer */}
         <img
           src={logoUrl}
@@ -94,6 +97,16 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
           className="block brightness-0 invert"
           style={{ width: 139, height: 40 }}
         />
+        {/* "Aššur" in cuneiform (aš-šur), set in Noto Sans Cuneiform (only these 2 glyphs are loaded) */}
+        <p
+          lang="akk"
+          role="img"
+          aria-label={ui.cuneiform[lang]}
+          title={ui.cuneiform[lang]}
+          className="-mt-3 font-cuneiform text-xl leading-none tracking-[0.3em] text-white/75"
+        >
+          𒀸𒋩
+        </p>
 
         {/* On the Healthy tab the map pin moves into the Sky Gym card, so it isn't shown twice;
             Assyria's own accounts (once set) still show here on both tabs */}

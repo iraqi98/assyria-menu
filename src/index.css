@@ -11,6 +11,7 @@
   --font-display: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-cuneiform: 'Noto Sans Cuneiform', serif;
 }
 
 html {
@@ -178,4 +179,40 @@ input {
     animation: none;
     transform: scaleY(0.7);
   }
+}
+
+/* ---------- Assyrian heritage touches ---------- */
+
+/* Live Station cards as clay tablets: terracotta, fine grain, slightly irregular edges,
+   a few cuneiform wedges in the top corner. Texture is an inline SVG filter (no images). */
+.clay-card {
+  background-color: #e8d3b9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .14 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  border: 1px solid #cfb08a;
+  border-radius: 18px 24px 15px 22px / 22px 15px 24px 18px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -3px 6px rgb(120 80 40 / 0.12);
+}
+.clay-card::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 10px;
+  width: 36px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0.6;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cg fill='%237a5a3a' stroke='%237a5a3a' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 3l5 2.2-5 2.2z'/%3E%3Cpath d='M7 5.2h8'/%3E%3Cpath d='M2 11l5 2.2-5 2.2z'/%3E%3Cpath d='M7 13.2h8'/%3E%3Cpath d='M19.8 2l2.2 5 2.2-5z'/%3E%3Cpath d='M22 7v11'/%3E%3Cpath d='M28 8l5 2.2-5 2.2z'/%3E%3Cpath d='M33 10.2h6'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+.clay-card h3 {
+  padding-inline-end: 2.75rem; /* keep names clear of the corner wedges */
+}
+/* darker text tones on clay keep contrast >= 4.5:1, even on the darkest grain */
+.clay-card .text-muted {
+  color: #5a4532;
+}
+.clay-card .text-brand {
+  color: #1b4478; /* 6.7:1 on clay, 4.9:1 even on the darkest grain */
 }

@@ -11,14 +11,16 @@ interface Props {
   healthy?: boolean;
   /** Opens the photo dialog; only offered for items that have a photo */
   onOpen?: (opener: HTMLElement) => void;
+  /** Clay-tablet look (Live Station section) */
+  clay?: boolean;
 }
 
-export function MenuItemCard({ item, lang, tag, healthy = false, onOpen }: Props) {
+export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, clay = false }: Props) {
   const image = (healthy && item.healthyImage) || item.image;
   const clickable = Boolean(image && onOpen);
   return (
     <article
-      className={`relative flex gap-3.5 rounded-2xl bg-white p-3 border border-black/[0.06] ${
+      className={`relative flex gap-3.5 p-3 ${clay ? 'clay-card' : 'rounded-2xl bg-white border border-black/[0.06]'} ${
         clickable
           ? 'cursor-pointer transition-[border-color,box-shadow] hover:border-brand/30 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-brand has-[button:focus-visible]:ring-offset-2'
           : ''

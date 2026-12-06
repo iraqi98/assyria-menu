@@ -15,6 +15,7 @@ export const ui = {
   sideChoice: { en: 'Choice of side', ar: 'اختر الطبق الجانبي' },
   or: { en: 'or', ar: 'أو' },
   viewOnMap: { en: 'View on map', ar: 'الموقع على الخريطة' },
+  cuneiform: { en: 'Assur in cuneiform', ar: 'آشور بالخط المسماري' },
   onInstagram: { en: 'on Instagram', ar: 'على إنستغرام' },
   onFacebook: { en: 'on Facebook', ar: 'على فيسبوك' },
   onWhatsApp: { en: 'on WhatsApp', ar: 'على واتساب' },
