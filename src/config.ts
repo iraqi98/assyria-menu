@@ -13,8 +13,8 @@ export const assyria = {
   coords: ASSYRIA_COORDS,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${ASSYRIA_COORDS.lat},${ASSYRIA_COORDS.lng}`,
   address: {
-    en: 'Al-Burhan Complex, near Baghdad International Airport',
-    ar: 'مجمّع البرهان، قرب مطار بغداد الدولي',
+    en: 'Al-Burhan Centre, near Baghdad International Airport',
+    ar: 'مركز البرهان، قرب مطار بغداد الدولي',
   },
 };
 
