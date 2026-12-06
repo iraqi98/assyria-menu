@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Globe, MapPin, Phone } from 'lucide-react';
 import logoUrl from '../assets/assyria-logo.webp';
+import skyGymLogoUrl from '../assets/sky-gym-logo.webp';
 import { LOGO_ALT } from './Header';
 import { assyria, assyriaContact, skyGym } from '../config';
 import type { Lang } from '../data/menu';
@@ -116,22 +117,21 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
         {showSkyGym && (
           <section
             aria-labelledby="skygym-title"
-            className="w-full max-w-[420px] rounded-2xl border-t-2 border-[#e53935] bg-[#0d0d0d] px-4 pt-4 pb-5 shadow-lg shadow-black/30"
+            className="w-full max-w-[420px] rounded-2xl border-t-2 border-[#e53935] bg-black px-4 pt-3 pb-5 shadow-lg shadow-black/30"
           >
-            <div className="flex items-center justify-center gap-2">
-              <div dir="ltr" translate="no" className="leading-none">
-                <h2 id="skygym-title" className="text-2xl font-black tracking-wide">
-                  SKY GYM
-                </h2>
-                <p className="mt-1 text-[0.7rem] font-medium tracking-[0.18em] text-white/60 uppercase">
-                  Fitness &amp; Wellness
-                </p>
-              </div>
-              <span className="self-start whitespace-nowrap rounded-full bg-[#e53935] px-2 py-0.5 text-[0.7rem] font-bold text-white">
-                {skyGym.hours[lang]}
-              </span>
-            </div>
-            <div className="mt-4">
+            {/* Their logo (black background, so it blends into the pure black card); it is the card's heading */}
+            <h2 id="skygym-title" className="flex justify-center">
+              <img
+                src={skyGymLogoUrl}
+                alt="Sky Gym – Fitness and Wellness"
+                width={200}
+                height={150}
+                loading="lazy"
+                decoding="async"
+                className="block h-[150px] w-[200px]"
+              />
+            </h2>
+            <div className="mt-2">
               <IconRow links={skyGymLinks} lang={lang} variant="skygym" />
             </div>
           </section>

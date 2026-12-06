@@ -27,7 +27,6 @@ export const skyGym = {
   facebook: 'https://www.facebook.com/profile.php?id=61561880996355',
   whatsapp: 'https://wa.me/9647813027922',
   website: 'https://www.alburhangroup.com/skygym.php',
-  hours: { en: 'Open 24h', ar: 'مفتوح 24 ساعة' },
   address: {
     en: 'Al-Burhan Centre, near Baghdad International Airport',
     ar: 'مركز البرهان، قرب مطار بغداد الدولي',
