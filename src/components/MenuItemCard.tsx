@@ -11,16 +11,16 @@ interface Props {
   healthy?: boolean;
   /** Opens the photo dialog; only offered for items that have a photo */
   onOpen?: (opener: HTMLElement) => void;
-  /** Clay-tablet look (Live Station section) */
-  clay?: boolean;
+  /** Live Station item: darker clay edge + flame badge */
+  live?: boolean;
 }
 
-export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, clay = false }: Props) {
+export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = false }: Props) {
   const image = (healthy && item.healthyImage) || item.image;
   const clickable = Boolean(image && onOpen);
   return (
     <article
-      className={`relative flex gap-3.5 p-3 ${clay ? 'clay-card' : 'rounded-2xl bg-white border border-black/[0.06]'} ${
+      className={`clay-card relative flex gap-3.5 p-3 ${live ? 'clay-live' : ''} ${
         clickable
           ? 'cursor-pointer transition-[border-color,box-shadow] hover:border-brand/30 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-brand has-[button:focus-visible]:ring-offset-2'
           : ''
@@ -63,6 +63,12 @@ export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, clay = 
       </div>
 
       <div className="min-w-0 flex-1 flex flex-col">
+        {live && (
+          <span className="mb-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7a2e0e]">
+            <Flame className="size-3.5" aria-hidden />
+            {ui.liveStation[lang]}
+          </span>
+        )}
         {tag && <span className="mb-0.5 text-xs font-medium text-brand">{tag}</span>}
         <h3 className="text-[0.95rem] font-semibold leading-snug text-ink">{item.name[lang]}</h3>
 

@@ -234,7 +234,7 @@ export default function App() {
                             lang={lang}
                             healthy={tab.id === 'healthy'}
                             onOpen={(el) => openItem(item, tab.id === 'healthy', el)}
-                            clay={c.id === 'live-station'}
+                            live={c.id === 'live-station'}
                           />
                         ))}
                       </div>
