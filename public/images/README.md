@@ -26,45 +26,45 @@
 | اسم الملف (id) | الصنف | Item |
 |---|---|---|
 | `live-pizza-napolitano.webp` | بيتزا نابولي على الحطب | Wood-Fired Pizza Napolitano |
-| `live-chicken-shawarma.webp` | شاورما دجاج بالخبز العربي الطازج | Chicken Shawarma with fresh Arabic bread |
+| `live-chicken-shawarma.webp` | شاورما دجاج | Chicken Shawarma |
 | `live-potato-kumpir.webp` | بطاطا كومبير | Potato Kumpir |
 
 ### الأطباق الرئيسية | Main Courses
 
 | اسم الملف (id) | الصنف | Item |
 |---|---|---|
-| `grilled-wings-bbq.webp` | أجنحة دجاج مشوية بصوص الباربكيو | Grilled Chicken Wings with BBQ Sauce |
-| `fried-wings-buffalo.webp` | أجنحة دجاج مقلية بصوص البافلو | Fried Chicken Wings with Buffalo Sauce |
+| `grilled-wings-bbq.webp` | أجنحة دجاج مشوية | Grilled Chicken Wings |
+| `fried-wings-buffalo.webp` | أجنحة دجاج مقلية | Fried Chicken Wings |
 | `grilled-chicken-breast.webp` | صدر دجاج مشوي | Grilled Chicken Breast |
-| `nuggets-cheese-fries.webp` | ناغتس دجاج مع بطاطا بالجبن | Chicken Nuggets with Cheese Fries |
-| `chicken-escalope.webp` | إسكالوب دجاج مع بطاطا مقلية وصوص الجبن | Chicken Escalope with French Fries & Cheese Sauce |
-| `lamb-kebab.webp` | كباب لحم غنم مع خضار مشوية وبصل أخضر | Lamb Kebab with Grilled Vegetables & Spring Onions |
-| `chicken-kebab.webp` | كباب دجاج مع خضار مشوية وبصل أخضر | Chicken Kebab with Grilled Vegetables & Spring Onions |
+| `nuggets-cheese-fries.webp` | ناغتس دجاج | Chicken Nuggets |
+| `chicken-escalope.webp` | إسكالوب دجاج | Chicken Escalope |
+| `lamb-kebab.webp` | كباب لحم غنم | Lamb Kebab |
+| `chicken-kebab.webp` | كباب دجاج | Chicken Kebab |
 | `grilled-fish.webp` | سمك مشوي | Grilled Fish |
-| `iraqi-dish-of-the-day.webp` | طبخة اليوم العراقية مع تمن | Local Iraqi Dish of the Day with Rice |
-| `spanish-tortilla.webp` | تورتيلا إسبانية مع قطع الدجاج | Spanish Tortilla with Diced Chicken |
-| `jacket-potatoes.webp` | بطاطا مشوية بقشرها (تونة، ذرة حلوة، جبن أو تشيلي كون كارني) | Jacket Potatoes (Tuna, Sweet Corn, Cheese or Chilli Con Carne) |
-| `beef-steak.webp` | ستيك لحم بقر مشوي بصوص الفلفل مع بطاطا مقلية وخضار مشوية | Grilled Beef Steak with Pepper Sauce, Fries & Grilled Vegetables |
-| `indian-dhal.webp` | دال هندي (عدس) مع رز | Indian Dhal with Rice |
+| `iraqi-dish-of-the-day.webp` | طبخة اليوم العراقية | Local Iraqi Dish of the Day |
+| `spanish-tortilla.webp` | تورتيلا إسبانية | Spanish Tortilla |
+| `jacket-potatoes.webp` | بطاطا مشوية بقشرها | Jacket Potatoes |
+| `beef-steak.webp` | ستيك لحم بقر مشوي | Grilled Beef Steak |
+| `indian-dhal.webp` | دال هندي (عدس) | Indian Dhal |
 | `fish-and-chips.webp` | سمك مقلي مع بطاطا (فيش آند تشيبس) | Fish and Chips |
-| `fried-rice.webp` | رز مقلي (دجاج، تونة أو خضار) | Fried Rice (Chicken, Tuna or Vegetable) |
+| `fried-rice.webp` | رز مقلي | Fried Rice |
 | `chicken-curry.webp` | كاري دجاج | Chicken Curry |
-| `lamb-curry.webp` | كاري لحم غنم مع رز | Lamb Curry with Rice |
-| `stir-fried-noodles.webp` | نودلز مقلية (دجاج، لحم بقر أو نباتي) | Stir Fried Noodles (Chicken, Beef or Vegetarian) |
-| `lamb-tikka.webp` | تكة لحم غنم مع خضار مشوية | Lamb Tikka Kebab with Grilled Vegetables |
-| `chicken-tenders.webp` | أصابع دجاج (تندر) مع بطاطا مقلية | Chicken Tenders with French Fries |
+| `lamb-curry.webp` | كاري لحم غنم | Lamb Curry |
+| `stir-fried-noodles.webp` | نودلز مقلية | Stir Fried Noodles |
+| `lamb-tikka.webp` | تكة لحم غنم | Lamb Tikka Kebab |
+| `chicken-tenders.webp` | أصابع دجاج (تندر) | Chicken Tenders |
 
 ### ساندويتش | Sandwiches
 
 | اسم الملف (id) | الصنف | Item |
 |---|---|---|
-| `falafel.webp` | فلافل بصوص الطحينة | Falafel with Tahini Sauce |
-| `chicken-burger.webp` | برغر دجاج مع بطاطا مقلية وكول سلو | Chicken Burger with Fries & Coleslaw |
-| `chicken-fajita.webp` | فاهيتا دجاج مع بطاطا مقلية وكول سلو | Chicken Fajita with Fries & Coleslaw |
-| `steak-baguette.webp` | باغيت ستيك مشوي مع بطاطا مقلية وكول سلو | Grilled Steak Baguette with Fries & Coleslaw |
-| `double-cheeseburger.webp` | دبل تشيز برغر لحم مع بطاطا مقلية وكول سلو | Double Beef Cheeseburger with Fries & Coleslaw |
-| `hotdog.webp` | ساندويتش هوت دوغ مع بطاطا مقلية وكول سلو | Hotdog Sandwich with Fries & Coleslaw |
-| `vegetable-sandwich.webp` | ساندويتش خضار مع حلقات البصل | Vegetable Sandwich with Onion Rings |
+| `falafel.webp` | فلافل | Falafel |
+| `chicken-burger.webp` | برغر دجاج | Chicken Burger |
+| `chicken-fajita.webp` | فاهيتا دجاج | Chicken Fajita |
+| `steak-baguette.webp` | باغيت ستيك مشوي | Grilled Steak Baguette |
+| `double-cheeseburger.webp` | دبل تشيز برغر لحم | Double Beef Cheeseburger |
+| `hotdog.webp` | ساندويتش هوت دوغ | Hotdog Sandwich |
+| `vegetable-sandwich.webp` | ساندويتش خضار | Vegetable Sandwich |
 
 ### الباستا | Pasta
 

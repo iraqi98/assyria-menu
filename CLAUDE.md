@@ -14,6 +14,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 - **Never change prices, items, or Arabic/English translations** in `src/data/menu.ts` unless the user asks for that exact change. Design, refactor, and performance work must leave menu content alone. Don't add items or prices that aren't in the user's list.
 - UI strings in `src/i18n.ts` (search placeholder, empty states, etc.) are interface copy, not menu translations. They can be edited, but say so.
 - The translations "تمن" (Iraqi dish of the day) and "شوندر" (beetroot juice) were confirmed on purpose. Keep them.
+- **Short names, sides in `description`.** When a dish's name included its sides or choices, it was split into a short `name` and a `description` built from the same words, with nothing added. For example, "Lamb Kebab" + "With grilled vegetables & spring onions", or "Fried Rice" + "Choose: chicken, tuna or vegetable". Search covers both name and description.
 
 ## Where things live
 

@@ -64,7 +64,10 @@ export default function App() {
       for (const c of m.categories) {
         for (const item of c.items) {
           if (seen.has(item.id)) continue;
-          if (normalize(`${item.name.en} ${item.name.ar}`).includes(q)) {
+          const hay = [item.name.en, item.name.ar, item.description?.en, item.description?.ar]
+            .filter(Boolean)
+            .join(' ');
+          if (normalize(hay).includes(q)) {
             seen.add(item.id);
             out.push({ item, tab: m, category: c.name[lang] });
           }
