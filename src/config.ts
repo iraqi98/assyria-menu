@@ -18,9 +18,16 @@ export const assyria = {
   },
 };
 
-export const skyGymContact = {
+/** Sky Gym (Healthy tab partner): shown in the footer on the Healthy tab only. */
+export const skyGym = {
   name: 'Sky Gym',
-  phone: '07813027922',
+  phone: '07813027922', // shown as text
+  phoneIntl: '+9647813027922', // used in the tel: link
+  instagram: 'https://www.instagram.com/skygymbaghdad/',
+  facebook: 'https://www.facebook.com/profile.php?id=61561880996355',
+  whatsapp: 'https://wa.me/9647813027922',
+  website: 'https://www.alburhangroup.com/skygym.php',
+  hours: { en: 'Open 24 hours', ar: 'مفتوح على مدار الساعة' },
   address: {
     en: 'Al-Burhan Centre, near Baghdad International Airport',
     ar: 'مركز البرهان، قرب مطار بغداد الدولي',

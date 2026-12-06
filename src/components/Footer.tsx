@@ -1,10 +1,10 @@
-import { Dumbbell, MapPin, Phone } from 'lucide-react';
+import { Dumbbell, Globe, MapPin, Phone } from 'lucide-react';
 import logoUrl from '../assets/assyria-logo.webp';
 import { LOGO_ALT } from './Header';
-import { assyria, assyriaContact, skyGymContact } from '../config';
+import { assyria, assyriaContact, skyGym } from '../config';
 import type { Lang } from '../data/menu';
 import { ui } from '../i18n';
-import { InstagramIcon, WhatsAppIcon } from './icons';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './icons';
 
 export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }) {
   const { phone, whatsapp, instagram } = assyriaContact;
@@ -75,19 +75,44 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
         )}
 
         {showSkyGym && (
-          <div className="rounded-2xl bg-white/[0.06] p-4 space-y-1">
+          <div className="rounded-2xl bg-white/[0.06] p-4 space-y-2">
             <h2 translate="no" className="flex items-center gap-2 font-semibold">
               <Dumbbell className="size-5 text-brand-100" aria-hidden />
-              {skyGymContact.name}
+              {skyGym.name}
             </h2>
+
+            {/* Social / contact icons, 44px each */}
+            <ul className="flex flex-wrap gap-2">
+              {[
+                { href: skyGym.instagram, label: `${skyGym.name} ${ui.onInstagram[lang]}`, icon: <InstagramIcon className="size-5" />, external: true },
+                { href: skyGym.facebook, label: `${skyGym.name} ${ui.onFacebook[lang]}`, icon: <FacebookIcon className="size-5" />, external: true },
+                { href: skyGym.whatsapp, label: `${skyGym.name} ${ui.onWhatsApp[lang]}`, icon: <WhatsAppIcon className="size-5" />, external: true },
+                { href: `tel:${skyGym.phoneIntl}`, label: `${ui.callPhone[lang]} ${skyGym.name}`, icon: <Phone className="size-5" aria-hidden />, external: false },
+                { href: skyGym.website, label: lang === 'ar' ? `${ui.website[lang]} ${skyGym.name}` : `${skyGym.name} ${ui.website[lang]}`, icon: <Globe className="size-5" aria-hidden />, external: true },
+              ].map(({ href, label, icon, external }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    aria-label={external ? `${label} ${ui.opensNewTab[lang]}` : label}
+                    title={label}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 active:bg-white/25"
+                  >
+                    {icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-white/70">{skyGym.hours[lang]}</p>
+
             <a
-              href={`tel:${skyGymContact.phone}`}
+              href={`tel:${skyGym.phoneIntl}`}
               className="flex min-h-11 items-center gap-2 text-sm text-white/90 hover:text-white"
             >
               <Phone className="size-4" aria-hidden />
               <span>{ui.phone[lang]}:</span>
               <span dir="ltr" className="tabular-nums underline decoration-white/30 underline-offset-4">
-                {skyGymContact.phone}
+                {skyGym.phone}
               </span>
             </a>
             <a
@@ -98,7 +123,7 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
             >
               <MapPin className="size-4 shrink-0" aria-hidden />
               <span className="underline decoration-white/30 underline-offset-4">
-                {skyGymContact.address[lang]}
+                {skyGym.address[lang]}
               </span>
               <span className="sr-only"> {ui.opensNewTab[lang]}</span>
             </a>
