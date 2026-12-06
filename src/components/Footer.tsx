@@ -1,7 +1,7 @@
 import { Dumbbell, MapPin, Phone } from 'lucide-react';
 import logoUrl from '../assets/assyria-logo.webp';
 import { LOGO_ALT } from './Header';
-import { assyriaContact, skyGymContact } from '../config';
+import { assyria, assyriaContact, skyGymContact } from '../config';
 import type { Lang } from '../data/menu';
 import { ui } from '../i18n';
 import { InstagramIcon, WhatsAppIcon } from './icons';
@@ -27,6 +27,21 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
           className="block brightness-0 invert"
           style={{ width: 139, height: 40 }}
         />
+
+        {/* Location: shown on both tabs */}
+        <div className="space-y-2">
+          <a
+            href={assyria.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark active:bg-brand-dark"
+          >
+            <MapPin className="size-4" aria-hidden />
+            {ui.viewOnMap[lang]}
+            <span className="sr-only"> {ui.opensNewTab[lang]}</span>
+          </a>
+          <p className="text-sm text-white/90">{assyria.address[lang]}</p>
+        </div>
 
         {hasAssyria && (
           <div className="space-y-2">
@@ -75,10 +90,18 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
                 {skyGymContact.phone}
               </span>
             </a>
-            <p className="flex items-center gap-2 text-sm text-white/90">
+            <a
+              href={assyria.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 items-center gap-2 text-sm text-white/90 hover:text-white"
+            >
               <MapPin className="size-4 shrink-0" aria-hidden />
-              {skyGymContact.address[lang]}
-            </p>
+              <span className="underline decoration-white/30 underline-offset-4">
+                {skyGymContact.address[lang]}
+              </span>
+              <span className="sr-only"> {ui.opensNewTab[lang]}</span>
+            </a>
           </div>
         )}
 

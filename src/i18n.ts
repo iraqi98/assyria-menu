@@ -15,6 +15,8 @@ export const ui = {
   sideChoice: { en: 'Choice of side', ar: 'اختر الطبق الجانبي' },
   or: { en: 'or', ar: 'أو' },
   contact: { en: 'Contact', ar: 'تواصل معنا' },
+  viewOnMap: { en: 'View on map', ar: 'الموقع على الخريطة' },
+  opensNewTab: { en: '(opens in a new tab)', ar: '(يفتح في تبويب جديد)' },
   phone: { en: 'Phone', ar: 'هاتف' },
   categories: { en: 'Menu sections', ar: 'أقسام المنيو' },
   rights: { en: 'Prices in Iraqi Dinar', ar: 'الأسعار بالدينار العراقي' },

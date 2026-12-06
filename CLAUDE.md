@@ -21,7 +21,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 | What | File |
 |---|---|
 | All menu data: tabs, categories, items, prices, kcal, schedules, the Healthy highlight cards | `src/data/menu.ts` |
-| Contact info (Assyria fields stay hidden while empty; Sky Gym shows on the Healthy tab only) | `src/config.ts` |
+| Contact info (Assyria fields stay hidden while empty; Sky Gym shows on the Healthy tab only), plus the restaurant location `assyria` (`coords`, `mapUrl`, `address`). The footer's "View on map" button (both tabs) and Sky Gym's address link both use `assyria.mapUrl`. | `src/config.ts` |
 | UI strings, price format, language hook (localStorage key `assyria-menu-lang`), Arabic search normalization | `src/i18n.ts` |
 | Components; icons in `src/components/icons/` (category map, inline Instagram/WhatsApp SVGs) | `src/components/` |
 | Item photos: `public/images/<item-id>.webp`, then set `image: '/images/<id>.webp'` on the item | `public/images/README.md` |
