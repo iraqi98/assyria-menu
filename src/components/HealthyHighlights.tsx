@@ -17,8 +17,8 @@ export function HealthyHighlights({ lang }: { lang: Lang }) {
         {healthyHighlights.cards.map((card, i) => {
           const Icon = icons[i % icons.length];
           return (
-            <div key={card.id} className="rounded-2xl bg-white p-4 border border-brand/20">
-              <span className="grid place-items-center size-9 rounded-xl bg-brand-50 text-brand">
+            <div key={card.id} className="rounded-2xl bg-paper p-4 border border-gold-deep/60">
+              <span className="grid place-items-center size-9 rounded-xl bg-brand text-gold">
                 <Icon className="size-5" aria-hidden />
               </span>
               <h2 className="mt-2.5 font-semibold text-ink">{card.title[lang]}</h2>

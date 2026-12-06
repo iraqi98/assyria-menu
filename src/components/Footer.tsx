@@ -82,7 +82,7 @@ export function Footer({ lang, showSkyGym }: { lang: Lang; showSkyGym: boolean }
   ];
 
   return (
-    <footer className="relative mt-10 overflow-hidden bg-ink text-white">
+    <footer className="relative mt-10 overflow-hidden bg-footer text-white">
       {/* Assyrian sacred tree, very faint, behind the middle of the footer */}
       <TreeOfLife className="pointer-events-none absolute left-1/2 top-1/2 h-[92%] max-h-[280px] -translate-x-1/2 -translate-y-1/2 text-white opacity-[0.07]" />
       <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-5 px-safe pt-8 pb-safe text-center">

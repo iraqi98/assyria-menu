@@ -28,7 +28,7 @@ export function CategoryNav({ categories, active, lang, label, onSelect }: Props
   return (
     <nav
       aria-label={label}
-      className="sticky top-0 z-20 -mx-4 bg-surface/95 backdrop-blur-md border-b border-black/[0.06]"
+      className="category-nav sticky top-0 z-20 -mx-4 bg-surface/95 backdrop-blur-md"
     >
       <div
         ref={barRef}
@@ -47,7 +47,7 @@ export function CategoryNav({ categories, active, lang, label, onSelect }: Props
               className={`shrink-0 inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
                 selected
                   ? 'bg-brand text-white'
-                  : 'bg-white text-ink border border-black/[0.07] hover:border-brand/40 active:bg-brand-50'
+                  : 'bg-paper text-ink border border-black/[0.07] hover:border-brand/40 active:bg-brand-50'
               }`}
             >
               <Icon className="size-4" aria-hidden />

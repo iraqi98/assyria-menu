@@ -52,8 +52,8 @@ export function MainTabs({ tabs, active, lang, onChange }: Props) {
             onKeyDown={(e) => onKeyDown(e, i)}
             className={`rounded-2xl px-3 py-3 text-center border transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${
               selected
-                ? 'bg-brand text-white border-brand-dark'
-                : 'bg-white text-ink border-black/[0.07] hover:border-brand/40'
+                ? 'bg-brand text-white border-gold shadow-[inset_0_-3px_0_var(--color-gold)]'
+                : 'bg-paper text-ink border-black/[0.07] hover:border-brand/40'
             }`}
           >
             <Icon className="mx-auto mb-1 size-5" aria-hidden />

@@ -64,7 +64,14 @@ export default function App() {
       for (const c of m.categories) {
         for (const item of c.items) {
           if (seen.has(item.id)) continue;
-          const hay = [item.name.en, item.name.ar, item.description?.en, item.description?.ar]
+          const hay = [
+            item.name.en,
+            item.name.ar,
+            item.description?.en,
+            item.description?.ar,
+            item.healthyDescription?.en,
+            item.healthyDescription?.ar,
+          ]
             .filter(Boolean)
             .join(' ');
           if (normalize(hay).includes(q)) {
@@ -174,7 +181,7 @@ export default function App() {
                 {t(ui.results)} ({results.length})
               </h2>
               {results.length === 0 ? (
-                <p className="rounded-2xl bg-white border border-black/[0.06] p-6 text-center text-muted">
+                <p className="rounded-2xl bg-paper border border-black/[0.06] p-6 text-center text-muted">
                   {t(ui.noResults).replace('{q}', deferredQuery.trim())}
                 </p>
               ) : (
@@ -216,9 +223,9 @@ export default function App() {
                     >
                       <h2
                         id={`h-${c.id}`}
-                        className="mb-3 flex items-center gap-2 text-xl font-display-i18n text-ink"
+                        className="mb-3 flex items-center gap-2 border-b-2 border-gold pb-2 text-xl font-display-i18n text-ink"
                       >
-                        <span className="grid place-items-center size-8 rounded-lg bg-brand-50 text-brand">
+                        <span className="grid place-items-center size-8 rounded-lg bg-brand text-gold">
                           <Icon className="size-[18px]" aria-hidden />
                         </span>
                         {c.name[lang]}

@@ -3,6 +3,7 @@ import { CalendarDays, Flame, X } from 'lucide-react';
 import type { Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
 import { asset } from '../utils/asset';
+import { forTab } from '../utils/forTab';
 
 interface Props {
   item: MenuItem;
@@ -24,7 +25,7 @@ export function ItemDialog({ item, healthy, lang, onClose }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ id: number; startY: number; dy: number } | null>(null);
-  const image = (healthy && item.healthyImage) || item.image;
+  const { image, description, options } = forTab(item, healthy);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -86,7 +87,7 @@ export function ItemDialog({ item, healthy, lang, onClose }: Props) {
     >
       <div
         ref={panelRef}
-        className="item-dialog-panel relative max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-white shadow-2xl"
+        className="item-dialog-panel relative max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-paper shadow-2xl"
       >
         <div
           className="relative touch-none select-none"
@@ -128,30 +129,30 @@ export function ItemDialog({ item, healthy, lang, onClose }: Props) {
             <h2 id="item-dialog-title" className="text-lg font-semibold leading-snug text-ink">
               {item.name[lang]}
             </h2>
-            <span className="shrink-0 whitespace-nowrap text-lg font-bold tabular-nums text-brand">
+            <span className="shrink-0 whitespace-nowrap text-lg font-bold tabular-nums text-price">
               {formatPrice(item.price, lang)}
             </span>
           </div>
 
-          {item.description && <p className="text-muted">{item.description[lang]}</p>}
+          {description && <p className="text-muted">{description[lang]}</p>}
 
-          {item.options && (
+          {options && (
             <p className="text-sm text-muted">
               <span className="font-medium text-ink/80">{ui.sideChoice[lang]}: </span>
-              {item.options.map((o) => o[lang]).join(` ${ui.or[lang]} `)}
+              {options.map((o) => o[lang]).join(` ${ui.or[lang]} `)}
             </p>
           )}
 
           {(item.schedule || item.kcal) && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {item.schedule && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-sm font-medium text-amber-800">
+                <span className="inline-flex items-center gap-1 rounded-full bg-badge px-2.5 py-1 text-sm font-medium text-badge-ink">
                   <CalendarDays className="size-4" aria-hidden />
                   {item.schedule[lang]}
                 </span>
               )}
               {item.kcal && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-sm font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1 rounded-full bg-kcal px-2.5 py-1 text-sm font-semibold text-kcal-ink">
                   <Flame className="size-4" aria-hidden />
                   <span dir="ltr">{item.kcal} kcal</span>
                   {item.kcalNote && <span className="font-normal">({item.kcalNote[lang]})</span>}

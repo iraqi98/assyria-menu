@@ -2,6 +2,7 @@ import { CalendarDays, Flame, UtensilsCrossed } from 'lucide-react';
 import type { Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
 import { asset } from '../utils/asset';
+import { forTab } from '../utils/forTab';
 
 interface Props {
   item: MenuItem;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = false }: Props) {
-  const image = (healthy && item.healthyImage) || item.image;
+  const { image, description, options } = forTab(item, healthy);
   const clickable = Boolean(image && onOpen);
   return (
     <article
@@ -64,7 +65,7 @@ export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = 
 
       <div className="min-w-0 flex-1 flex flex-col">
         {live && (
-          <span className="mb-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7a2e0e]">
+          <span className="mb-0.5 inline-flex items-center gap-1 text-xs font-semibold text-live">
             <Flame className="size-3.5" aria-hidden />
             {ui.liveStation[lang]}
           </span>
@@ -72,32 +73,32 @@ export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = 
         {tag && <span className="mb-0.5 text-xs font-medium text-brand">{tag}</span>}
         <h3 className="text-[0.95rem] font-semibold leading-snug text-ink">{item.name[lang]}</h3>
 
-        {item.description && (
-          <p className="mt-0.5 text-sm text-muted">{item.description[lang]}</p>
+        {description && (
+          <p className="mt-0.5 text-sm text-muted">{description[lang]}</p>
         )}
 
-        {item.options && (
+        {options && (
           <p className="mt-1 text-[0.8rem] text-muted leading-snug">
             <span className="font-medium text-ink/80">{ui.sideChoice[lang]}: </span>
-            {item.options.map((o) => o[lang]).join(` ${ui.or[lang]} `)}
+            {options.map((o) => o[lang]).join(` ${ui.or[lang]} `)}
           </p>
         )}
 
         <div className="mt-auto pt-2 flex flex-wrap items-center gap-1.5">
           {item.schedule && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
+            <span className="inline-flex items-center gap-1 rounded-full bg-badge px-2 py-0.5 text-xs font-medium text-badge-ink">
               <CalendarDays className="size-3.5" aria-hidden />
               {item.schedule[lang]}
             </span>
           )}
           {item.kcal && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+            <span className="inline-flex items-center gap-1 rounded-full bg-kcal px-2 py-0.5 text-xs font-semibold text-kcal-ink">
               <Flame className="size-3.5" aria-hidden />
               <span dir="ltr">{item.kcal} kcal</span>
               {item.kcalNote && <span className="font-normal">({item.kcalNote[lang]})</span>}
             </span>
           )}
-          <span className="ms-auto whitespace-nowrap text-[0.95rem] font-bold tabular-nums text-brand">
+          <span className="ms-auto whitespace-nowrap text-[0.95rem] font-bold tabular-nums text-price">
             {formatPrice(item.price, lang)}
           </span>
         </div>

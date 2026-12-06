@@ -41,6 +41,8 @@ export interface MenuItem {
   image?: string;
   /** Optional photo used in the Healthy tab instead of `image` (shared items) */
   healthyImage?: string;
+  /** Optional description shown in the Healthy tab instead of `description` and `options` (shared items) */
+  healthyDescription?: Localized;
 }
 
 export interface MenuCategory {
@@ -71,6 +73,7 @@ const grilledChickenBreast: MenuItem = {
     { en: 'French Fries', ar: 'بطاطا مقلية' },
     { en: 'Brown Rice + Vegetables', ar: 'رز أسمر + خضار' },
   ],
+  healthyDescription: { en: 'With brown rice + vegetables', ar: 'مع رز أسمر + خضار' },
   kcal: 450,
   kcalNote: { en: 'with rice', ar: 'مع الرز' },
 };
@@ -85,6 +88,7 @@ const grilledFish: MenuItem = {
     { en: 'French Fries & Lemon Sauce', ar: 'بطاطا مقلية وصوص الليمون' },
     { en: 'Brown Rice + Vegetables', ar: 'رز أسمر + خضار' },
   ],
+  healthyDescription: { en: 'With brown rice + vegetables', ar: 'مع رز أسمر + خضار' },
   kcal: 430,
   kcalNote: { en: 'with rice', ar: 'مع الرز' },
 };

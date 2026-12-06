@@ -27,7 +27,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 | Item photos: `public/images/<item-id>.webp`, then set `image: '/images/<id>.webp'` on the item | `public/images/README.md` |
 | Share tags; `__SITE_URL__` is replaced at build time | `index.html`, `vite.config.ts` |
 
-- Shared items: "Grilled Chicken Breast" and "Grilled Fish" are each defined once (`grilledChickenBreast`, `grilledFish`) and used in both the Restaurant and Healthy tabs. Edit them in one place.
+- Shared items: "Grilled Chicken Breast" and "Grilled Fish" are each defined once (`grilledChickenBreast`, `grilledFish`) and used in both the Restaurant and Healthy tabs. Edit them in one place. In the Healthy tab, `healthyImage` replaces the photo, and `healthyDescription` ("With brown rice + vegetables") replaces the description and the side options. `src/utils/forTab.ts` picks the right ones for the card and the dialog.
 - **`VITE_SITE_URL` controls the base path** (`vite.config.ts`). In CI it comes from the repo variable `SITE_URL`:
   - empty → `base: '/assyria-menu/'`, and the site runs at https://iraqi98.github.io/assyria-menu/ (current setup)
   - set (custom domain) → `base: '/'`
@@ -57,17 +57,24 @@ npm run build    # tsc --noEmit && vite build → dist/
 
 ## Brand identity
 
-- Background: white / very light (`--color-surface` #f6f8fb). Primary blue **#2B63A9** (`brand`), darker blue #1F4C85 (`brand-dark`). Ink #1F2328. Muted text #5F6672 (keeps ≥4.5:1 contrast).
+- **Colors: "Nimrud Palace"** (Assyrian palace: alabaster, lapis, gold). All tokens are in `@theme` in `src/index.css`. Use the tokens, never raw hex, in components.
+  - Page: warm alabaster `#f5efe6` (`surface`). Raised surfaces (header, tabs, chips, search, Healthy offer cards, dialog): warm paper `#fffcf7` (`paper`), never plain white.
+  - Primary: deep lapis **#1F3F7A** (`brand`), darker #162F5C (`brand-dark`). Ink #2A2420, muted #6B5F52. Footer: deep lapis night #172A4F (`footer`).
+  - **Gold is ornament only, never text** (even darkened, it turns brown). Gold `#d4a94a` (`gold`) is for icons on lapis and for rules; `#b8892e` (`gold-deep`) is for hairlines. It's used on: the rosettes (gold on lapis, gold edges), the 2px rule under the section bar, the rule under each section heading, the active tab border, section and Healthy-offer icons (gold on a lapis square), the Healthy offer cards' thin border, and the schedule badge fill (`badge` #d9b25a with dark ink on it).
+  - Prices are lapis everywhere, including on clay.
+  - Contrast: every text pair is ≥4.5:1. Text on clay is checked against the darkest grain pixel (#d1ba9e), not the base clay. The numbers are in comments next to each token.
+  - `theme-color` is #1f3f7a. The favicons, apple-touch-icon and og-image use the same lapis.
+  - The Sky Gym card keeps its own black and red.
 - **Logo (real Assyria logo):** crossed spoon & fork above "Assyria Restaurant" (bold serif) and "BAGHDAD AIRPORT", black on transparent.
   - Master file: `src/assets/assyria-logo.png` (1518×437, trimmed, stray speck removed).
   - Header uses `src/assets/assyria-logo.webp` (333×96, i.e. 2× of the 48px display height), rendered at a fixed 167×48 so nothing shifts while it loads. The image sits inside the `h1`, with alt "Assyria Restaurant – Baghdad Airport" (no hidden duplicate text).
   - The footer uses the same WebP turned white with CSS (`brightness-0 invert`) on the dark background.
-  - Icons are cut from the logo's spoon & fork, white on brand blue: `public/favicon-32.png`, `public/favicon-48.png` (rounded), `public/apple-touch-icon.png` (180×180, square; iOS rounds it).
+  - Icons are cut from the logo's spoon & fork, white on lapis #1f3f7a: `public/favicon-32.png`, `public/favicon-48.png` (rounded), `public/apple-touch-icon.png` (180×180, square; iOS rounds it).
   - `public/og-image.png` (1200×630) has the logo, "مطعم آشور · المنيو الرقمي", and the rosette band.
   - Don't redraw the logo as text or an icon font; always use the image files.
 - Fonts: Playfair Display for English headings (the logo itself is an image), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
 - Signature element: the glazed-brick **rosette band** under the header (`.rosette-band` in `src/index.css`). It's the one decorative flourish; keep everything else quiet.
-- Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold blue with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
+- Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold lapis with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
 - Arabic switches the page to RTL (`dir="rtl"`). An inline script in `index.html` applies the saved language before first paint, so there's no flash.
 - Quality floor: every tap target is ≥44px, focus rings are visible (`:focus-visible`), reduced motion is respected, safe-area insets are handled, and nothing scrolls sideways at 375px.
 

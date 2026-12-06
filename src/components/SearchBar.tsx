@@ -25,7 +25,7 @@ export function SearchBar({ value, onChange, placeholder, clearLabel }: Props) {
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="search"
-        className="w-full min-h-12 rounded-2xl border border-black/[0.08] bg-white ps-11 pe-12 text-base text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow] focus:border-brand/50 focus:ring-4 focus:ring-brand/15 [&::-webkit-search-cancel-button]:hidden"
+        className="w-full min-h-12 rounded-2xl border border-black/[0.08] bg-paper ps-11 pe-12 text-base text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow] focus:border-brand/50 focus:ring-4 focus:ring-brand/15 [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button
