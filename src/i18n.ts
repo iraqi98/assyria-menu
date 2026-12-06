@@ -19,6 +19,8 @@ export const ui = {
   categories: { en: 'Menu sections', ar: 'أقسام المنيو' },
   rights: { en: 'Prices in Iraqi Dinar', ar: 'الأسعار بالدينار العراقي' },
   viewPhoto: { en: 'View photo', ar: 'عرض الصورة' },
+  musicPlay: { en: 'Play music', ar: 'تشغيل الموسيقى' },
+  musicStop: { en: 'Stop music', ar: 'إيقاف الموسيقى' },
   close: { en: 'Close', ar: 'إغلاق' },
   imagesNote: {
     en: 'Images are for illustration only',

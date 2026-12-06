@@ -42,6 +42,11 @@ npm run build    # tsc --noEmit && vite build → dist/
   - Focus moves to the X, then returns to the card on close. Page scroll is locked while it's open. The open animation is turned off under `prefers-reduced-motion`.
   - Cards without a photo aren't clickable, since the dialog would only repeat the card.
   - Card thumbnails are 88px (`size-22`).
+- **Background music** (`src/components/MusicToggle.tsx`, file `public/audio/bg-music.mp3`, 128 kbps, 0.3s fade in/out so the loop is seamless).
+  - Always starts stopped. `preload="none"`, so nothing downloads until the first tap. Loops at volume 0.4.
+  - Pauses when the tab is hidden and resumes on return only if it was playing.
+  - The choice is saved in localStorage (`assyria-menu-music`) but never autoplays.
+  - The equalizer bars animation is turned off under `prefers-reduced-motion`.
 
 ## Brand identity
 
