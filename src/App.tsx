@@ -10,8 +10,10 @@ import { SearchBar } from './components/SearchBar';
 import { categoryIcons } from './components/icons';
 import { menu, type MenuItem, type MenuTab } from './data/menu';
 import { normalize, ui, useLang } from './i18n';
+import { forTab } from './utils/forTab';
 
 const NAV_OFFSET = 64; // sticky category bar height
+const EAGER_PHOTOS = 4; // the first photos on the page load eagerly; the rest are lazy
 
 /** ?tab=healthy deep-links straight to the Healthy tab (handy for a Sky Gym QR code). */
 function initialTab(): MenuTab['id'] {
@@ -154,6 +156,15 @@ export default function App() {
     window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, []);
 
+  // Counts the photos in display order on each render: the 1st gets fetchpriority high,
+  // the first EAGER_PHOTOS load eagerly, the rest lazily
+  let photoCount = 0;
+  const photoPriority = (item: MenuItem, healthy: boolean) => {
+    if (!forTab(item, healthy).image) return undefined;
+    const n = photoCount++;
+    return n === 0 ? 'high' : n < EAGER_PHOTOS ? 'eager' : undefined;
+  };
+
   return (
     <div className="min-h-dvh flex flex-col">
       <a
@@ -192,6 +203,7 @@ export default function App() {
                       item={item}
                       lang={lang}
                       healthy={m.id === 'healthy'}
+                      priority={photoPriority(item, m.id === 'healthy')}
                       onOpen={(el) => openItem(item, m.id === 'healthy', el)}
                       tag={m.id === 'healthy' ? `${m.name[lang]} / ${category}` : category}
                     />
@@ -240,6 +252,7 @@ export default function App() {
                             item={item}
                             lang={lang}
                             healthy={tab.id === 'healthy'}
+                            priority={photoPriority(item, tab.id === 'healthy')}
                             onOpen={(el) => openItem(item, tab.id === 'healthy', el)}
                             live={c.id === 'live-station'}
                           />

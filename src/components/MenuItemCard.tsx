@@ -1,7 +1,7 @@
 import { CalendarDays, Flame, UtensilsCrossed } from 'lucide-react';
 import type { Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
-import { asset } from '../utils/asset';
+import { asset, thumb } from '../utils/asset';
 import { forTab } from '../utils/forTab';
 
 interface Props {
@@ -14,11 +14,37 @@ interface Props {
   onOpen?: (opener: HTMLElement) => void;
   /** Live Station item: darker clay edge + flame badge */
   live?: boolean;
+  /**
+   * For the first photos on the page: 'high' = the very first (eager + fetchpriority high),
+   * 'eager' = the next few. Every other photo is lazy-loaded.
+   */
+  priority?: 'high' | 'eager';
 }
 
-export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = false }: Props) {
+export function MenuItemCard({
+  item,
+  lang,
+  tag,
+  healthy = false,
+  onOpen,
+  live = false,
+  priority,
+}: Props) {
   const { image, description, options } = forTab(item, healthy);
   const clickable = Boolean(image && onOpen);
+  // Cards load the 176px thumbnail; the 800px photo only loads when the dialog opens
+  const photo = image && (
+    <img
+      src={asset(thumb(image))}
+      alt={clickable ? '' : item.name[lang]}
+      width={88}
+      height={88}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority === 'high' ? 'high' : undefined}
+      decoding="async"
+      className="size-full object-cover"
+    />
+  );
   return (
     <article
       className={`clay-card relative flex gap-3.5 p-3 ${live ? 'clay-live' : ''} ${
@@ -37,26 +63,10 @@ export function MenuItemCard({ item, lang, tag, healthy = false, onOpen, live = 
             aria-label={`${ui.viewPhoto[lang]}: ${item.name[lang]}`}
             className="size-full focus-visible:outline-none before:absolute before:inset-0 before:rounded-2xl before:content-['']"
           >
-            <img
-              src={asset(image)}
-              alt=""
-              width={88}
-              height={88}
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover"
-            />
+            {photo}
           </button>
         ) : image ? (
-          <img
-            src={asset(image)}
-            alt={item.name[lang]}
-            width={88}
-            height={88}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover"
-          />
+          photo
         ) : (
           // Same Assyria placeholder for every item without a photo
           <UtensilsCrossed className="size-8 text-brand/45" strokeWidth={1.6} aria-hidden />

@@ -8,3 +8,11 @@ export function asset(path: string): string {
   if (/^(https?:)?\/\//.test(path) || path.startsWith('data:')) return path;
   return import.meta.env.BASE_URL + path.replace(/^\/+/, '');
 }
+
+/**
+ * The 176×176 card thumbnail of an item photo (made by scripts/make-thumbs.py):
+ *   '/images/lamb-kebab.webp' → '/images/lamb-kebab-thumb.webp'
+ */
+export function thumb(path: string): string {
+  return path.replace(/\.webp$/, '-thumb.webp');
+}

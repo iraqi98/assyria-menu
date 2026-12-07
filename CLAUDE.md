@@ -24,7 +24,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 | Contact info: Assyria fields stay hidden while empty. `skyGym` (Healthy tab only) holds phone, Instagram, Facebook, WhatsApp and website, shown as a row of 44px icons (Facebook, Instagram and WhatsApp are inline SVGs in `src/components/icons/`). Also the restaurant location `assyria` (`coords`, `mapUrl`, `address`). The footer's "View on map" button (both tabs) and Sky Gym's address link both use `assyria.mapUrl`. | `src/config.ts` |
 | UI strings, price format, language hook (localStorage key `assyria-menu-lang`), Arabic search normalization | `src/i18n.ts` |
 | Components; icons in `src/components/icons/` (category map, inline Instagram/WhatsApp SVGs) | `src/components/` |
-| Item photos: `public/images/<item-id>.webp`, then set `image: '/images/<id>.webp'` on the item | `public/images/README.md` |
+| Item photos: `public/images/<item-id>.webp`, then set `image: '/images/<id>.webp'` on the item and run `python scripts/make-thumbs.py` (makes the `<id>-thumb.webp` card thumbnail) | `public/images/README.md` |
 | Share tags; `__SITE_URL__` is replaced at build time | `index.html`, `vite.config.ts` |
 
 - Shared items: "Grilled Chicken Breast" and "Grilled Fish" are each defined once (`grilledChickenBreast`, `grilledFish`) and used in both the Restaurant and Healthy tabs. Edit them in one place. In the Healthy tab, `healthyImage` replaces the photo, and `healthyDescription` ("With brown rice + vegetables") replaces the description and the side options. `src/utils/forTab.ts` picks the right ones for the card and the dialog.
@@ -41,7 +41,7 @@ npm run build    # tsc --noEmit && vite build → dist/
   - Closes via the X, Esc, a backdrop click, or a downward swipe on the photo.
   - Focus moves to the X, then returns to the card on close. Page scroll is locked while it's open. The open animation is turned off under `prefers-reduced-motion`.
   - Cards without a photo aren't clickable, since the dialog would only repeat the card.
-  - Card thumbnails are 88px (`size-22`).
+  - Card thumbnails are 88px (`size-22`). Cards load `<id>-thumb.webp` (176×176, ≤10KB, from `scripts/make-thumbs.py`; `thumb()` in `src/utils/asset.ts`), and the 800px photo only loads when the dialog opens. The first 4 photos on the page are `loading="eager"` (the 1st also `fetchpriority="high"`), the rest lazy (`EAGER_PHOTOS` in `App.tsx`).
 - **Background music** (`src/components/MusicToggle.tsx`, file `public/audio/bg-music.mp3`, 128 kbps, 0.3s fade in/out so the loop is seamless).
   - Always starts stopped. `preload="none"`, so nothing downloads until the first tap. Loops at volume 0.4.
   - Pauses when the tab is hidden and resumes on return only if it was playing.
@@ -73,6 +73,9 @@ npm run build    # tsc --noEmit && vite build → dist/
   - `public/og-image.png` (1200×630) has the logo, "مطعم آشور · المنيو الرقمي", and a thin gold rule near the bottom (no rosette band).
   - Don't redraw the logo as text or an icon font; always use the image files.
 - Fonts: Playfair Display for English headings (the logo itself is an image), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
+  - Self-hosted via @fontsource in `src/fonts.css`: only the weights used (Inter 400–700, Playfair 700/800, Plex Arabic 400–700), latin + arabic subsets, woff2, `font-display: swap`. Using a new weight means adding its `@font-face` there.
+  - The `preload` plugin in `vite.config.ts` fills the `<!-- font-preload -->` marker in `index.html` at build: a preload for the header logo (the LCP element), plus one font for the saved language (Playfair 700 in English, Plex Arabic 400 in Arabic).
+  - Only the cuneiform font still comes from Google Fonts.
 - Under the header there's only a thin 1px gold rule (`border-gold-deep`) separating it from the content. The glazed-brick rosette band was removed, from the site and from `og-image.png`. Keep the decoration quiet.
 - Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold lapis with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
 - Arabic switches the page to RTL (`dir="rtl"`). An inline script in `index.html` applies the saved language before first paint, so there's no flash.
