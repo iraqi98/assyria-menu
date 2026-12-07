@@ -5,8 +5,23 @@
  *   Inter                 latin          400 500 600 700  (English body)
  *   Playfair Display      latin          700 800          (English headings, "Sky Gym")
  *   IBM Plex Sans Arabic  arabic + latin 400 500 600 700  (Arabic body and headings)
- * The cuneiform font stays on Google Fonts (index.html), loading only its 2 glyphs.
+ *   Noto Sans Cuneiform   2 glyphs only  400              (𒀸𒋩 under the footer logo)
+ * Nothing loads from Google Fonts.
  */
+
+/*
+ * Noto Sans Cuneiform (OFL), cut down to the 2 glyphs of 𒀸𒋩 (aš-šur): the file Google Fonts
+ * serves for &text=%F0%92%80%B8%F0%92%8B%A9, about 3KB. If the footer text changes, download
+ * a new file for the new characters and update unicode-range.
+ */
+@font-face {
+  font-family: 'Noto Sans Cuneiform';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./assets/fonts/noto-cuneiform-ashur.woff2') format('woff2');
+  unicode-range: U+12038, U+122E9;
+}
 
 @font-face {
   font-family: 'Inter';

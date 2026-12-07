@@ -52,7 +52,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 - **Assyrian heritage touches** (all original SVG/CSS written in code, no images; no Ishtar Gate (Babylonian) motifs):
   - **Every menu card is a clay tablet** (`.clay-card` in `index.css`): terracotta `#e8d3b9`, one shared irregular border-radius. The grain is faint (at most 8% opacity), so text sits on a near-smooth surface. It's a single 64×64 PNG (`src/assets/clay-grain.png`, about 1KB, inlined), not an SVG filter, so 71 cards stay smooth on phones. Card text for phone legibility: name 16px/600 in ink; description and side choices 14px/500 with line-height 1.6 in `#483625` (7:1 on the darkest grain); badges 13px. Three cuneiform corner patterns alternate via `:nth-child(3n…)`, at opacity 0.4. Live Station cards (`live` prop) get a darker edge and a flame "Live Station" badge.
   - The Assyrian tree of life (`src/components/heritage/TreeOfLife.tsx`) sits faintly (7% opacity) behind the footer.
-  - "𒀸𒋩" (aš-šur) appears under the footer logo in Noto Sans Cuneiform, loaded with `&text=` so only those 2 glyphs download. If you change the characters, update both the text and the URL-encoded `&text=` in `index.html`.
+  - "𒀸𒋩" (aš-šur) appears under the footer logo in Noto Sans Cuneiform, self-hosted as a 2-glyph file (`src/assets/fonts/noto-cuneiform-ashur.woff2`, ~3KB, the file Google Fonts serves for `&text=𒀸𒋩`). If you change the characters, download a new file for them and update `unicode-range` in `src/fonts.css`.
   - There's no opening/splash screen; the menu opens directly.
 
 ## Brand identity
@@ -75,7 +75,7 @@ npm run build    # tsc --noEmit && vite build → dist/
 - Fonts: Playfair Display for English headings (the logo itself is an image), Inter for English body text, IBM Plex Sans Arabic for Arabic (also for Arabic headings, since Playfair has no Arabic glyphs; see `.font-display-i18n`).
   - Self-hosted via @fontsource in `src/fonts.css`: only the weights used (Inter 400–700, Playfair 700/800, Plex Arabic 400–700), latin + arabic subsets, woff2, `font-display: swap`. Using a new weight means adding its `@font-face` there.
   - The `preload` plugin in `vite.config.ts` fills the `<!-- font-preload -->` marker in `index.html` at build: a preload for the header logo (the LCP element), plus one font for the saved language (Playfair 700 in English, Plex Arabic 400 in Arabic).
-  - Only the cuneiform font still comes from Google Fonts.
+  - Nothing loads from Google Fonts. Fonts are never inlined as base64 (`assetsInlineLimit` in `vite.config.ts`), so they stay out of the render-blocking CSS.
 - Under the header there's only a thin 1px gold rule (`border-gold-deep`) separating it from the content. The glazed-brick rosette band was removed, from the site and from `og-image.png`. Keep the decoration quiet.
 - Clean, flat cards: rounded corners, hairline borders, no gradient washes, no stacked shadows. Prices are bold lapis with tabular numerals, formatted as `12,000 IQD` / `12,000 د.ع`.
 - Arabic switches the page to RTL (`dir="rtl"`). An inline script in `index.html` applies the saved language before first paint, so there's no flash.

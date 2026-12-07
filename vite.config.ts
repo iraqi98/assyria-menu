@@ -63,5 +63,10 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     plugins: [react(), tailwindcss(), publicUrlPlugin, preloadPlugin],
+    build: {
+      // Never inline fonts as base64 into the CSS (the small cuneiform file would be):
+      // that CSS blocks first paint, while a separate font file loads with font-display: swap
+      assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined),
+    },
   };
 });
