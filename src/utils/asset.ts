@@ -1,7 +1,7 @@
 /**
  * Resolves a file from the public folder against Vite's base path,
  * so it works both on https://iraqi98.github.io/assyria-menu/ and on a custom domain.
- *   asset('/images/lamb-kebab.webp') or asset('images/lamb-kebab.webp')
+ *   asset('/images/items/09.webp') or asset('images/items/09.webp')
  * Full URLs (https://…) are returned unchanged.
  */
 export function asset(path: string): string {
@@ -11,7 +11,7 @@ export function asset(path: string): string {
 
 /**
  * The 176×176 card thumbnail of an item photo (made by scripts/make-thumbs.py):
- *   '/images/lamb-kebab.webp' → '/images/lamb-kebab-thumb.webp'
+ *   '/images/items/09.webp' → '/images/items/09-thumb.webp'
  */
 export function thumb(path: string): string {
   return path.replace(/\.webp$/, '-thumb.webp');

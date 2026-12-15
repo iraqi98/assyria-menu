@@ -2,3 +2,10 @@ node_modules
 dist
 .playwright-mcp
 cmp-*.png
+
+# Archives and PDFs (never commit; anything in public/ is also copied into dist)
+*.zip
+*.pdf
+
+# Local drafts (not published)
+docs/

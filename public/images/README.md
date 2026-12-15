@@ -1,165 +1,96 @@
 # صور أصناف المنيو | Menu item images
 
 ## الطريقة
-1. سمِّ الصورة باسم **id الصنف** بالضبط (من الجدول تحت)، مثلاً: `lamb-kebab.webp`
-2. حطها بهذا المجلد: `public/images/`
-3. بملف `src/data/menu.ts` أضف للصنف نفسه السطر:
+1. الصور بمجلد `public/images/items/` باسم رقمها: `01.webp` … `73.webp` (الرقم 63 ماكو، لأن السمك المشوي بتبويب الصحي يستخدم `grilled-fish-healthy.webp`).
+2. بملف `src/data/menu.ts` كل صنف يأشر على صورته:
    ```ts
-   image: '/images/lamb-kebab.webp',
+   image: '/images/items/09.webp',
    ```
-   الأصناف اللي ما عدها `image` تبقى تعرض أيقونة القسم (placeholder).
-4. ولّد الصورة المصغّرة للبطاقة: `python scripts/make-thumbs.py` (تسوي `lamb-kebab-thumb.webp` بمقاس 176×176، أقل من 10KB).
-   البطاقة تحمّل المصغّرة بس، والصورة الكاملة 800px تتحمّل لما تنفتح نافذة الصورة.
+   الأصناف اللي ما عدها `image` تعرض أيقونة placeholder.
+3. ولّد الصورة المصغّرة للبطاقة: `python scripts/make-thumbs.py` (تسوي `09-thumb.webp` بنفس المجلد، 176×176، أقل من 10KB).
+   البطاقة تحمّل المصغّرة بس، والصورة الكاملة تتحمّل لما تنفتح نافذة الصورة.
    المسار يُضاف له مسار الموقع تلقائياً (`/assyria-menu/` على github.io أو `/` على الدومين)، فلا تكتب `assyria-menu` بنفسك.
+4. إذا الصورة ما تحملت، البطاقة والنافذة تعرض الأيقونة بدالها.
 
-## المواصفات المقترحة
-- الصيغة: **WebP** (أو JPG) — أخف للموبايل.
-- المقاس: مربع **800×800** بكسل (للنافذة؛ البطاقة 88×88 تستخدم النسخة المصغّرة `-thumb`).
-- الحجم: أقل من **120KB** للصورة (جودة WebP 80).
+## المواصفات
+- الصيغة: **WebP**، المقاس **1200×800** (نسبة 3:2).
 - سجّل مصدر كل صورة بـ `CREDITS.md`.
-- أحرف صغيرة وبدون مسافات — لازم يطابق الـ id حرفياً.
 
-> ملاحظة: "صدر دجاج مشوي" و"سمك مشوي" صنف موحد يظهر بتبويبين. صورة `<id>.webp` للمطعم (مع بطاطا)، و`<id>-healthy.webp` للتبويب الصحي (رز + خضار) عبر الحقل `healthyImage`.
+> "صدر دجاج مشوي" و"سمك مشوي" صنف موحد يظهر بتبويبين: الصورة بـ `image` للمطعم، وبـ `healthyImage` للتبويب الصحي.
 
-## المطعم | Restaurant
+## الصور حسب الرقم
 
-### الطهي المباشر | Live Station
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `live-pizza-napolitano.webp` | بيتزا نابولي على الحطب | Wood-Fired Pizza Napolitano |
-| `live-chicken-shawarma.webp` | شاورما دجاج | Chicken Shawarma |
-| `live-potato-kumpir.webp` | بطاطا كومبير | Potato Kumpir |
-
-### الأطباق الرئيسية | Main Courses
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `grilled-wings-bbq.webp` | أجنحة دجاج مشوية | Grilled Chicken Wings |
-| `fried-wings-buffalo.webp` | أجنحة دجاج مقلية | Fried Chicken Wings |
-| `grilled-chicken-breast.webp` | صدر دجاج مشوي | Grilled Chicken Breast |
-| `nuggets-cheese-fries.webp` | ناغتس دجاج | Chicken Nuggets |
-| `chicken-escalope.webp` | إسكالوب دجاج | Chicken Escalope |
-| `lamb-kebab.webp` | كباب لحم غنم | Lamb Kebab |
-| `chicken-kebab.webp` | كباب دجاج | Chicken Kebab |
-| `grilled-fish.webp` | سمك مشوي | Grilled Fish |
-| `iraqi-dish-of-the-day.webp` | طبخة اليوم العراقية | Local Iraqi Dish of the Day |
-| `spanish-tortilla.webp` | تورتيلا إسبانية | Spanish Tortilla |
-| `jacket-potatoes.webp` | بطاطا مشوية بقشرها | Jacket Potatoes |
-| `beef-steak.webp` | ستيك لحم بقر مشوي | Grilled Beef Steak |
-| `indian-dhal.webp` | دال هندي (عدس) | Indian Dhal |
-| `fish-and-chips.webp` | سمك مقلي مع بطاطا (فيش آند تشيبس) | Fish and Chips |
-| `fried-rice.webp` | رز مقلي | Fried Rice |
-| `chicken-curry.webp` | كاري دجاج | Chicken Curry |
-| `lamb-curry.webp` | كاري لحم غنم | Lamb Curry |
-| `stir-fried-noodles.webp` | نودلز مقلية | Stir Fried Noodles |
-| `lamb-tikka.webp` | تكة لحم غنم | Lamb Tikka Kebab |
-| `chicken-tenders.webp` | أصابع دجاج (تندر) | Chicken Tenders |
-
-### ساندويتش | Sandwiches
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `falafel.webp` | فلافل | Falafel |
-| `chicken-burger.webp` | برغر دجاج | Chicken Burger |
-| `chicken-fajita.webp` | فاهيتا دجاج | Chicken Fajita |
-| `steak-baguette.webp` | باغيت ستيك مشوي | Grilled Steak Baguette |
-| `double-cheeseburger.webp` | دبل تشيز برغر لحم | Double Beef Cheeseburger |
-| `hotdog.webp` | ساندويتش هوت دوغ | Hotdog Sandwich |
-| `vegetable-sandwich.webp` | ساندويتش خضار | Vegetable Sandwich |
-
-### الباستا | Pasta
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `chicken-alfredo.webp` | باستا ألفريدو بالدجاج | Chicken Pasta Alfredo |
-| `penne-arrabiata.webp` | بيني أرابياتا | Penne Arrabiata |
-| `spaghetti-bolognese.webp` | سباغيتي بولونيز | Spaghetti Bolognese |
-| `pasta-caponata.webp` | باستا كابوناتا | Pasta Caponata |
-| `vegetable-lasagna.webp` | لازانيا خضار | Vegetable Lasagna |
-
-### البيتزا | Pizza
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `pizza-napolitana.webp` | بيتزا نابولي | Pizza Napolitana |
-| `pizza-custom.webp` | بيتزا بالإضافات حسب اختيارك | Pizza with your Desired Toppings |
-| `meat-pie.webp` | فطيرة لحم | Meat Pie |
-
-### الأطباق الجانبية | Sides
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `side-grilled-vegetables.webp` | خضار مشوية | Grilled Vegetables |
-| `side-potatoes.webp` | بطاطا حسب رغبتك | Potatoes to your Liking |
-| `side-french-fries.webp` | بطاطا مقلية | French Fries |
-| `side-green-salad.webp` | سلطة خضراء | Green Salad |
-| `side-coleslaw.webp` | كول سلو | Coleslaw |
-
-### الأراكيل | Shisha
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `shisha-lemon-mint.webp` | ليمون ونعناع | Lemon with Mint |
-| `shisha-english.webp` | إنكليزي | English |
-| `shisha-gum-mint.webp` | علكة ونعناع | Gum with Mint |
-| `shisha-mix-fruit.webp` | فواكه مشكلة | Mix Fruit |
-| `shisha-double-apple.webp` | تفاحتين | Double Apple |
-
-### المشروبات | Beverages
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `tea.webp` | شاي | Tea |
-| `water.webp` | ماء | Water |
-| `soft-drink.webp` | مشروب غازي | Soft Drink |
-| `rani-juice.webp` | عصير راني | Rani Juice |
-| `turkish-coffee.webp` | قهوة تركية | Turkish Coffee |
-| `cappuccino.webp` | كابتشينو | Cappuccino |
-| `espresso.webp` | إسبريسو | Espresso |
-| `black-coffee.webp` | قهوة سوداء | Black Coffee |
-
-### العصائر الطبيعية | Fresh Juice
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `orange-juice.webp` | عصير برتقال طازج | Fresh Orange Juice |
-| `lemon-juice.webp` | عصير ليمون طازج | Fresh Lemon Juice |
-| `carrot-juice.webp` | عصير جزر طازج | Fresh Carrot Juice |
-| `fruit-platter.webp` | طبق فواكه | Fruit Platter |
-
-## صحي | Healthy
-
-### وجبات رئيسية | Main Meals
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `grilled-chicken-breast.webp` | صدر دجاج مشوي | Grilled Chicken Breast _(نفس الصورة أعلاه)_ |
-| `lean-grilled-beef.webp` | لحم بقر مشوي قليل الدهن | Lean Grilled Beef |
-| `grilled-fish.webp` | سمك مشوي | Grilled Fish _(نفس الصورة أعلاه)_ |
-| `tuna-wholegrain.webp` | تونة مع خبز الحبوب الكاملة | Tuna & Whole-Grain Bread |
-
-### وجبات خفيفة | Light Meals
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `grilled-chicken-salad.webp` | سلطة دجاج مشوي | Grilled Chicken Salad |
-| `quinoa-bowl.webp` | طبق كينوا بالخضار | Quinoa Vegetable Bowl |
-| `boiled-eggs-veg.webp` | بيض مسلوق مع خضار | Boiled Eggs & Vegetables |
-
-### مشروبات صحية | Healthy Drinks
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `beetroot-ginger.webp` | عصير شوندر وزنجبيل | Beetroot & Ginger Juice |
-| `green-tea.webp` | شاي أخضر | Green Tea |
-| `passion-mojito.webp` | موهيتو باشن فروت | Passion Fruit Mojito |
-
-### سموذي وشيك | Smoothies & Shakes
-
-| اسم الملف (id) | الصنف | Item |
-|---|---|---|
-| `protein-shake.webp` | بروتين شيك | Protein Shake |
-| `banana-pb.webp` | موز وزبدة الفول السوداني | Banana & Peanut Butter |
-| `strawberry-oat.webp` | سموذي فراولة وشوفان | Strawberry & Oat Smoothie |
-
+| الملف | id الصنف | الصنف | Item |
+|---|---|---|---|
+| `01.webp` | `live-pizza-napolitano` | بيتزا نابولي على الحطب | Wood-Fired Pizza Napolitano |
+| `02.webp` | `live-chicken-shawarma` | شاورما دجاج | Chicken Shawarma |
+| `03.webp` | `live-potato-kumpir` | بطاطا كومبير | Potato Kumpir |
+| `04.webp` | `grilled-wings-bbq` | أجنحة دجاج مشوية | Grilled Chicken Wings |
+| `05.webp` | `fried-wings-buffalo` | أجنحة دجاج مقلية | Fried Chicken Wings |
+| `06.webp` | `grilled-chicken-breast` | صدر دجاج مشوي | Grilled Chicken Breast |
+| `07.webp` | `nuggets-cheese-fries` | ناغتس دجاج | Chicken Nuggets |
+| `08.webp` | `chicken-escalope` | إسكالوب دجاج | Chicken Escalope |
+| `09.webp` | `lamb-kebab` | كباب لحم غنم | Lamb Kebab |
+| `10.webp` | `chicken-kebab` | كباب دجاج | Chicken Kebab |
+| `11.webp` | `grilled-fish` | سمك مشوي | Grilled Fish |
+| `12.webp` | `iraqi-dish-of-the-day` | طبخة اليوم العراقية | Local Iraqi Dish of the Day |
+| `13.webp` | `spanish-tortilla` | تورتيلا إسبانية | Spanish Tortilla |
+| `14.webp` | `jacket-potatoes` | بطاطا مشوية بقشرها | Jacket Potatoes |
+| `15.webp` | `beef-steak` | ستيك لحم بقر مشوي | Grilled Beef Steak |
+| `16.webp` | `indian-dhal` | دال هندي (عدس) | Indian Dhal |
+| `17.webp` | `fish-and-chips` | سمك مقلي مع بطاطا (فيش آند تشيبس) | Fish and Chips |
+| `18.webp` | `fried-rice` | رز مقلي | Fried Rice |
+| `19.webp` | `chicken-curry` | كاري دجاج | Chicken Curry |
+| `20.webp` | `lamb-curry` | كاري لحم غنم | Lamb Curry |
+| `21.webp` | `stir-fried-noodles` | نودلز مقلية | Stir Fried Noodles |
+| `22.webp` | `lamb-tikka` | تكة لحم غنم | Lamb Tikka Kebab |
+| `23.webp` | `chicken-tenders` | أصابع دجاج (تندر) | Chicken Tenders |
+| `24.webp` | `falafel` | فلافل | Falafel |
+| `25.webp` | `chicken-burger` | برغر دجاج | Chicken Burger |
+| `26.webp` | `chicken-fajita` | فاهيتا دجاج | Chicken Fajita |
+| `27.webp` | `steak-baguette` | باغيت ستيك مشوي | Grilled Steak Baguette |
+| `28.webp` | `double-cheeseburger` | دبل تشيز برغر لحم | Double Beef Cheeseburger |
+| `29.webp` | `hotdog` | ساندويتش هوت دوغ | Hotdog Sandwich |
+| `30.webp` | `vegetable-sandwich` | ساندويتش خضار | Vegetable Sandwich |
+| `31.webp` | `chicken-alfredo` | باستا ألفريدو بالدجاج | Chicken Pasta Alfredo |
+| `32.webp` | `penne-arrabiata` | بيني أرابياتا | Penne Arrabiata |
+| `33.webp` | `spaghetti-bolognese` | سباغيتي بولونيز | Spaghetti Bolognese |
+| `34.webp` | `pasta-caponata` | باستا كابوناتا | Pasta Caponata |
+| `35.webp` | `vegetable-lasagna` | لازانيا خضار | Vegetable Lasagna |
+| `36.webp` | `pizza-napolitana` | بيتزا نابولي | Pizza Napolitana |
+| `37.webp` | `pizza-custom` | بيتزا بالإضافات حسب اختيارك | Pizza with your Desired Toppings |
+| `38.webp` | `meat-pie` | فطيرة لحم | Meat Pie |
+| `39.webp` | `side-grilled-vegetables` | خضار مشوية | Grilled Vegetables |
+| `40.webp` | `side-potatoes` | بطاطا حسب رغبتك | Potatoes to your Liking |
+| `41.webp` | `side-french-fries` | بطاطا مقلية | French Fries |
+| `42.webp` | `side-green-salad` | سلطة خضراء | Green Salad |
+| `43.webp` | `side-coleslaw` | كول سلو | Coleslaw |
+| `44.webp` | `tea` | شاي | Tea |
+| `45.webp` | `water` | ماء | Water |
+| `46.webp` | `soft-drink` | مشروب غازي | Soft Drink |
+| `47.webp` | `rani-juice` | عصير راني | Rani Juice |
+| `48.webp` | `turkish-coffee` | قهوة تركية | Turkish Coffee |
+| `49.webp` | `cappuccino` | كابتشينو | Cappuccino |
+| `50.webp` | `espresso` | إسبريسو | Espresso |
+| `51.webp` | `black-coffee` | قهوة سوداء | Black Coffee |
+| `52.webp` | `orange-juice` | عصير برتقال طازج | Fresh Orange Juice |
+| `53.webp` | `lemon-juice` | عصير ليمون طازج | Fresh Lemon Juice |
+| `54.webp` | `carrot-juice` | عصير جزر طازج | Fresh Carrot Juice |
+| `55.webp` | `fruit-platter` | طبق فواكه | Fruit Platter |
+| `56.webp` | `shisha-lemon-mint` | ليمون ونعناع | Lemon with Mint |
+| `57.webp` | `shisha-english` | إنكليزي | English |
+| `58.webp` | `shisha-gum-mint` | علكة ونعناع | Gum with Mint |
+| `59.webp` | `shisha-mix-fruit` | فواكه مشكلة | Mix Fruit |
+| `60.webp` | `shisha-double-apple` | تفاحتين | Double Apple |
+| `61.webp` | `grilled-chicken-breast (Healthy)` | صدر دجاج مشوي | Grilled Chicken Breast |
+| `62.webp` | `lean-grilled-beef` | لحم بقر مشوي قليل الدهن | Lean Grilled Beef |
+| `64.webp` | `tuna-wholegrain` | تونة مع خبز الحبوب الكاملة | Tuna & Whole-Grain Bread |
+| `65.webp` | `grilled-chicken-salad` | سلطة دجاج مشوي | Grilled Chicken Salad |
+| `66.webp` | `quinoa-bowl` | طبق كينوا بالخضار | Quinoa Vegetable Bowl |
+| `67.webp` | `boiled-eggs-veg` | بيض مسلوق مع خضار | Boiled Eggs & Vegetables |
+| `68.webp` | `beetroot-ginger` | عصير شوندر وزنجبيل | Beetroot & Ginger Juice |
+| `69.webp` | `green-tea` | شاي أخضر | Green Tea |
+| `70.webp` | `passion-mojito` | موهيتو باشن فروت | Passion Fruit Mojito |
+| `71.webp` | `protein-shake` | بروتين شيك | Protein Shake |
+| `72.webp` | `banana-pb` | موز وزبدة الفول السوداني | Banana & Peanut Butter |
+| `73.webp` | `strawberry-oat` | سموذي فراولة وشوفان | Strawberry & Oat Smoothie |

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CalendarDays, Flame, UtensilsCrossed } from 'lucide-react';
 import type { Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
@@ -30,9 +31,13 @@ export function MenuItemCard({
   live = false,
   priority,
 }: Props) {
-  const { image, description, options } = forTab(item, healthy);
+  const tabView = forTab(item, healthy);
+  const { description, options } = tabView;
+  // A photo that fails to load falls back to the placeholder (stored by src, so a new photo retries)
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const image = tabView.image !== failedSrc ? tabView.image : undefined;
   const clickable = Boolean(image && onOpen);
-  // Cards load the 176px thumbnail; the 800px photo only loads when the dialog opens
+  // Cards load the 176px thumbnail; the full 1200×800 photo only loads when the dialog opens
   const photo = image && (
     <img
       src={asset(thumb(image))}
@@ -42,6 +47,7 @@ export function MenuItemCard({
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority === 'high' ? 'high' : undefined}
       decoding="async"
+      onError={() => setFailedSrc(image)}
       className="size-full object-cover"
     />
   );

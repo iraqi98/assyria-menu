@@ -1,7 +1,8 @@
 """
-Card thumbnails: public/images/<id>.webp (800x800) -> public/images/<id>-thumb.webp (176x176).
+Card thumbnails: public/images/**/<name>.webp -> <name>-thumb.webp (176x176, center-cropped square).
+Covers subfolders too, e.g. public/images/items/09.webp -> items/09-thumb.webp.
 
-Cards show photos at 88px, so 176px covers 2x screens. The 800px original is only
+Cards show photos at 88px, so 176px covers 2x screens. The full photo is only
 loaded when the photo dialog opens.
 
     python scripts/make-thumbs.py          # make missing thumbs only
@@ -26,7 +27,7 @@ def main() -> int:
     force = "--force" in sys.argv
     made = skipped = 0
     too_big = []
-    for src in sorted(IMAGES.glob("*.webp")):
+    for src in sorted(IMAGES.rglob("*.webp")):
         if src.stem.endswith("-thumb"):
             continue
         dst = src.with_name(f"{src.stem}-thumb.webp")

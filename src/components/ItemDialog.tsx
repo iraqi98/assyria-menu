@@ -1,5 +1,5 @@
-import { useEffect, useRef, type PointerEvent } from 'react';
-import { CalendarDays, Flame, X } from 'lucide-react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { CalendarDays, Flame, UtensilsCrossed, X } from 'lucide-react';
 import type { Lang, MenuItem } from '../data/menu';
 import { formatPrice, ui } from '../i18n';
 import { asset } from '../utils/asset';
@@ -26,6 +26,7 @@ export function ItemDialog({ item, healthy, lang, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ id: number; startY: number; dy: number } | null>(null);
   const { image, description, options } = forTab(item, healthy);
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -96,16 +97,22 @@ export function ItemDialog({ item, healthy, lang, onClose }: Props) {
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
         >
-          {image && (
+          {image && !photoFailed ? (
             <img
               src={asset(image)}
               alt={item.name[lang]}
-              width={800}
+              width={1200}
               height={800}
               decoding="async"
               draggable={false}
-              className="block aspect-square w-full bg-brand-50 object-cover"
+              onError={() => setPhotoFailed(true)}
+              className="block aspect-[3/2] w-full bg-brand-50 object-cover"
             />
+          ) : (
+            // Same placeholder as cards without a photo, in the photo's 3:2 box
+            <div className="grid aspect-[3/2] w-full place-items-center bg-brand-50">
+              <UtensilsCrossed className="size-12 text-brand/45" strokeWidth={1.6} aria-hidden />
+            </div>
           )}
           {/* grab handle hint for the swipe-down gesture */}
           <span
