@@ -1,6 +1,6 @@
 /**
  * Resolves a file from the public folder against Vite's base path,
- * so it works both on https://iraqi98.github.io/assyria-menu/ and on a custom domain.
+ * so paths stay correct if the base path ever changes (today it is '/', on assyriabgw.com).
  *   asset('/images/items/09.webp') or asset('images/items/09.webp')
  * Full URLs (https://…) are returned unchanged.
  */

@@ -33,8 +33,8 @@ jobs:
         run: npm run build
         env:
           # Repository variable (Settings → Secrets and variables → Actions → Variables).
-          # Empty → served at https://iraqi98.github.io/assyria-menu/ (base /assyria-menu/)
-          # Set (e.g. https://menu.example.com) → custom domain (base /)
+          # Optional: overrides the domain in the share tags (default https://assyriabgw.com).
+          # The site is always built for the root (base /); the domain itself is in public/CNAME.
           VITE_SITE_URL: ${{ vars.SITE_URL }}
 
       - uses: actions/configure-pages@v6

@@ -5,7 +5,7 @@ A view-only digital menu (no cart, no ordering) for Assyria Restaurant (مطعم
 Stack: React + Vite + TypeScript + Tailwind CSS v4. Hosted on **GitHub Pages only** (repo `iraqi98/assyria-menu`, public; there are no Vercel or Firebase configs). Every push to `main` runs `.github/workflows/deploy.yml` (`npm ci && npm run build`, then publishes `dist/`).
 
 ```bash
-npm run dev      # http://localhost:5173/assyria-menu/  (base follows VITE_SITE_URL, see below)
+npm run dev      # http://localhost:5173/
 npm run build    # tsc --noEmit && vite build → dist/
 ```
 
@@ -28,10 +28,8 @@ npm run build    # tsc --noEmit && vite build → dist/
 | Share tags; `__SITE_URL__` is replaced at build time | `index.html`, `vite.config.ts` |
 
 - Shared items: "Grilled Chicken Breast" and "Grilled Fish" are each defined once (`grilledChickenBreast`, `grilledFish`) and used in both the Restaurant and Healthy tabs. Edit them in one place. In the Healthy tab, `healthyImage` replaces the photo, and `healthyDescription` ("With brown rice + vegetables") replaces the description and the side options. `src/utils/forTab.ts` picks the right ones for the card and the dialog.
-- **`VITE_SITE_URL` controls the base path** (`vite.config.ts`). In CI it comes from the repo variable `SITE_URL`:
-  - empty → `base: '/assyria-menu/'`, and the site runs at https://iraqi98.github.io/assyria-menu/ (current setup)
-  - set (custom domain) → `base: '/'`
-  - Share tags (`og:url`, `og:image`) are always absolute: the custom domain if one is set, otherwise the github.io URL.
+- **Custom domain: https://assyriabgw.com.** `public/CNAME` holds `assyriabgw.com` (copied into `dist/`), and `vite.config.ts` always builds with `base: '/'`.
+  - Share tags (`og:url`, `og:image`) are absolute, on `https://assyriabgw.com` (`DEFAULT_SITE_URL`). The optional repo variable `SITE_URL` (→ `VITE_SITE_URL`) overrides that domain.
 - **Never hard-code root paths (`"/..."`) to public files.**
   - In code, use `asset()` from `src/utils/asset.ts` (it prefixes `import.meta.env.BASE_URL`). Item images already go through it in `MenuItemCard`.
   - In `index.html`, write plain root paths (`/favicon-32.png`). Vite adds the base itself in dev and in build. Don't use `%BASE_URL%` there: the dev server prefixes the base a second time.
@@ -111,11 +109,7 @@ Do these steps once a domain is bought. The examples use `menu.example.com`; rep
    ```bash
    gh api -X PUT repos/iraqi98/assyria-menu/pages -F https_enforced=true
    ```
-5. **Switch the build to the domain.** Setting `SITE_URL` changes `base` from `/assyria-menu/` to `/` automatically and points the share tags at the domain. No code change is needed:
-   ```bash
-   gh variable set SITE_URL --body "https://menu.example.com" -R iraqi98/assyria-menu
-   gh workflow run deploy.yml -R iraqi98/assyria-menu
-   ```
+5. **Build for the domain.** Done for assyriabgw.com: `public/CNAME` and `base: '/'` in `vite.config.ts` (commit "Add custom domain assyriabgw.com"). For another domain, change both, plus `DEFAULT_SITE_URL`.
 6. **Verify.**
    - The site loads at the domain root, with styles and assets. The Network tab shows no 404s; paths are `/assets/...`, no longer `/assyria-menu/assets/...`.
    - View the page source: `og:image` should be `https://menu.example.com/og-image.png`.
